@@ -1,0 +1,24 @@
+version: '3'
+
+dev_mode:
+  root_path: .
+  log_level: info
+  debounce: 700
+  ignore:
+    dir:
+      - .git
+      - frontend
+      - bin
+    watched_extension:
+      - "*.go"
+    git_ignore: true
+  executes:
+    - cmd: npm --prefix frontend run dev
+      type: background
+    - cmd: go tool wails3 generate bindings -ts -d frontend/bindings
+      type: blocking
+    - cmd: go build -o bin/AuditSystem-dev.exe .
+      type: blocking
+    - cmd: bin\AuditSystem-dev.exe
+      type: primary
+
