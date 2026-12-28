@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import AppSelect from '../../components/AppSelect.vue'
-import { Close } from '../../icons/keyline'
-import type { VoucherBatch, VoucherDetail, VoucherLine } from '../../../bindings/audit-system/backend/internal/dataimport/models'
+import VoucherDetailDialog from './VoucherDetailDialog.vue'
+import type { VoucherBatch, VoucherLine } from '../../../bindings/audit-system/backend/internal/dataimport/models'
 
 const props = defineProps<{ projectId: number; initialBatchId?: number; initialLine?: VoucherLine }>()
 const batches = ref<VoucherBatch[]>([])
@@ -56,41 +56,10 @@ async function loadLines(pageOffset: number) {
   }
 }
 
-const dialog = ref<HTMLDialogElement>()
-const detail = ref<VoucherDetail>()
-const detailLine = ref<VoucherLine>()
-const detailLoading = ref(false)
-const detailError = ref('')
-let detailRequest = 0
-let detailTrigger: HTMLButtonElement | null = null
-
-async function openDetail(line: VoucherLine, event?: MouseEvent) {
-  if (!dialog.value || dialog.value.open) return
-  const target = event?.currentTarget
-  detailTrigger = target instanceof HTMLButtonElement ? target : target instanceof HTMLElement ? target.querySelector('button') : null
-  detailLine.value = line
-  detail.value = undefined
-  detailError.value = ''
-  detailLoading.value = true
-  const request = ++detailRequest
-  dialog.value.showModal()
-  try {
-    const { GetVoucherDetail } = await import('../../../bindings/audit-system/backend/app/workbench')
-    const record = await GetVoucherDetail(props.projectId, batchId.value, line.fileLine)
-    if (request === detailRequest) detail.value = record
-  } catch (error) {
-    if (request !== detailRequest) return
-    console.error('Cannot load full voucher', error)
-    detailError.value = '整张凭证读取失败，请关闭后重试。'
-  } finally {
-    if (request === detailRequest) detailLoading.value = false
-  }
-}
-
-function closeDetail() {
-  detailRequest++
-  detailTrigger?.focus({ preventScroll: true })
-  detailTrigger = null
+const detailDialog = ref<InstanceType<typeof VoucherDetailDialog>>()
+function openDetail(line: VoucherLine, event?: MouseEvent) {
+  const batch = selected.value
+  if (batch) return detailDialog.value?.open(line, { ...batch, batchId: batch.id }, event)
 }
 
 onMounted(async () => {
@@ -139,36 +108,7 @@ onMounted(async () => {
       </footer>
     </template>
     <p v-else class="voucher-note">还没有已入库的凭证。可在「集团取数」校验并确认导入。</p>
-    <dialog ref="dialog" class="voucher-detail-dialog" aria-labelledby="voucher-detail-title" @close="closeDetail" @click.self="dialog?.close()">
-      <div class="voucher-detail-content">
-        <header class="voucher-heading voucher-detail-header">
-          <div>
-            <h2 id="voucher-detail-title">整张凭证 · {{ detailLine?.voucherNo }}</h2>
-            <p>{{ detailLine?.voucherDate }} · {{ selected?.unitName }} · {{ selected?.ledgerCode }} · 批次 #{{ batchId }}</p>
-          </div>
-          <button type="button" class="icon-button" aria-label="关闭凭证详情" autofocus @click="dialog?.close()"><Close :size="18" /></button>
-        </header>
-        <p v-if="detailLoading" class="voucher-note" role="status">正在读取整张凭证…</p>
-        <p v-else-if="detailError" class="voucher-note" role="alert">{{ detailError }}</p>
-        <template v-else-if="detail">
-          <dl class="voucher-meta">
-            <div><dt>分录数</dt><dd>{{ detail.lines.length }}</dd></div>
-            <div><dt>借方合计</dt><dd>{{ detail.debitTotal }}</dd></div>
-            <div><dt>贷方合计</dt><dd>{{ detail.creditTotal }}</dd></div>
-            <div><dt>来源文件</dt><dd>{{ selected?.fileName }}</dd></div>
-          </dl>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th scope="col">分录序号</th><th scope="col">科目编码</th><th scope="col">摘要</th><th scope="col">借方</th><th scope="col">贷方</th><th scope="col">文件行号</th></tr></thead>
-              <tbody><tr v-for="line in detail.lines" :key="line.fileLine" :class="{ 'voucher-detail-anchor': line.fileLine === detailLine?.fileLine }">
-                <td>{{ line.ordinal }}</td><td>{{ line.accountCode }}</td><td class="voucher-summary">{{ line.summary || '—' }}</td>
-                <td>{{ line.debit }}</td><td>{{ line.credit }}</td><td>{{ line.fileLine }}</td>
-              </tr></tbody>
-            </table>
-          </div>
-        </template>
-      </div>
-    </dialog>
+    <VoucherDetailDialog ref="detailDialog" :project-id="projectId" />
   </section>
 </template>
 
@@ -183,9 +123,4 @@ onMounted(async () => {
 .voucher-entry { cursor: pointer; }
 .voucher-link { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; }
 .voucher-link:hover { text-decoration: underline; }
-.voucher-detail-dialog { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 45px); padding: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); box-shadow: 0 10px 32px #18263735; }
-.voucher-detail-dialog::backdrop { background: #18263755; }
-.voucher-detail-header { padding: 12px 15px; border-bottom: 1px solid var(--line); }
-.voucher-detail-header p { margin-top: 3px; color: var(--muted); font-size: 12px; }
-.voucher-detail-anchor { background: var(--accent-soft); }
 </style>

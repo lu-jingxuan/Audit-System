@@ -257,5 +257,67 @@ func TestCSVFingerprintPersistsAndRequiresCurrentPrimaryMapping(t *testing.T) {
 	if err != nil || len(otherHistory.Records) != 0 {
 		t.Fatalf("other project unexpectedly has check history: %+v, %v", otherHistory, err)
 	}
+	org, err = organization.Open(ctx, historyDB)
+	if err != nil {
+		t.Fatal(err)
+	}
+	branch, err := org.Save(ctx, project.ID, 0, organization.UnitInput{Code: "B", Name: "乙公司", Kind: "单体公司"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	branchMapping, err := org.SaveLedgerMapping(ctx, project.ID, 0, organization.LedgerMappingInput{
+		UnitID: branch.ID, LedgerCode: "平行账簿", AccountingBasis: "企业会计准则", BookLayer: "单体账",
+		SourceKind: "标准导出", SourceRef: "分部文件", SourceLedger: "B-GL", SourceOrg: "B", SourceRole: "主来源",
+		EffectiveFrom: "2026-01-01", EffectiveTo: "2026-12-31",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	branchFile := base64.StdEncoding.EncodeToString([]byte(strings.TrimSuffix(headers, "\n") + ",摘要\n" +
+		"2026-02-02,V1,1,B,1001,50.32,0,Target 100%\n" +
+		"2026-02-02,V1,2,B,6001,0,50.32,Target 100x\n"))
+	branchReview, err := checks.Check(ctx, project.ID, branchMapping, branchFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = checks.ConfirmVoucherFile(ctx, project.ID, branchMapping, "分部凭证.csv", ".csv", branchFile, branchReview.ReviewKey, "来源已核对"); err != nil {
+		t.Fatal(err)
+	}
+
+	february := dataimport.VoucherFilter{StartDate: "2026-02-01", EndDate: "2026-02-28"}
+	search, err := checks.SearchVouchers(ctx, project.ID, february, 100)
+	if err != nil || search.Total != 104 || len(search.Rows) != 4 || len(search.Summary) != 2 {
+		t.Fatalf("unexpected full search and page: %+v, %v", search, err)
+	}
+	wantTotals := map[string]string{"甲公司": "155.99", "乙公司": "50.32"}
+	for _, row := range search.Summary {
+		if row.DebitTotal != wantTotals[row.UnitName] || row.CreditTotal != wantTotals[row.UnitName] {
+			t.Fatalf("summary must cover all pages independently per unit: %+v", row)
+		}
+	}
+	combined := dataimport.VoucherFilter{
+		UnitID: branch.ID, LedgerCode: "平行", StartDate: "2026-02-02", EndDate: "2026-02-02",
+		AccountCode: "1001", VoucherNo: "V1", Summary: "target 100%", AmountFrom: "50.32", AmountTo: "50.32",
+	}
+	matched, err := checks.SearchVouchers(ctx, project.ID, combined, 0)
+	if err != nil || matched.Total != 1 || len(matched.Rows) != 1 || matched.Rows[0].UnitName != "乙公司" || matched.Summary[0].CreditTotal != "0.00" {
+		t.Fatalf("combined filters did not identify exactly one row: %+v, %v", matched, err)
+	}
+	voucher, err := checks.GetVoucherDetail(ctx, project.ID, matched.Rows[0].BatchID, matched.Rows[0].FileLine)
+	if err != nil || len(voucher.Lines) != 2 || voucher.DebitTotal != "50.32" {
+		t.Fatalf("search result did not resolve the complete voucher: %+v, %v", voucher, err)
+	}
+	combined.AmountFrom, combined.AmountTo = "50.33", "55"
+	excluded, err := checks.SearchVouchers(ctx, project.ID, combined, 0)
+	if err != nil || excluded.Total != 0 {
+		t.Fatalf("search amount bounds ignored cents: %+v, %v", excluded, err)
+	}
+	if _, err = checks.SearchVouchers(ctx, project.ID, dataimport.VoucherFilter{AmountFrom: "-1"}, 0); err == nil {
+		t.Fatal("negative amount bound was accepted")
+	}
+	isolated, err := checks.SearchVouchers(ctx, other.ID, february, 0)
+	if err != nil || isolated.Total != 0 {
+		t.Fatalf("other project unexpectedly has voucher search results: %+v, %v", isolated, err)
+	}
 
 }
