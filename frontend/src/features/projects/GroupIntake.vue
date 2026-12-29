@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { CloudDownload, ClipboardCheck, Database } from '../../icons/keyline'
+import WorkbenchTabs from '../../components/WorkbenchTabs.vue'
 import VoucherCSVCheck from './VoucherCSVCheck.vue'
 import BalanceImport from './BalanceImport.vue'
 import type { VoucherBatch, VoucherCheckPage } from '../../../bindings/audit-system/backend/internal/dataimport/models'
@@ -68,11 +69,11 @@ watch(tab, value => {
 
 <template>
   <div class="org-workbench intake-workbench">
-    <nav class="org-toolbar org-tabs intake-tabs" aria-label="集团取数功能">
+    <WorkbenchTabs class="org-toolbar" :active="tab" aria-label="集团取数功能">
       <button v-for="item in tabs" :key="item.id" type="button" class="org-tab" :aria-pressed="tab === item.id" @click="tab = item.id">
         <component :is="item.icon" :size="15" />{{ item.label }}
       </button>
-    </nav>
+    </WorkbenchTabs>
     <BalanceImport v-show="tab === 'balances'" :project-id="projectId" @open-balances="emit('openBalances', $event)" />
     <VoucherCSVCheck v-show="tab === 'sources'" :project-id="projectId" @open-batch="emit('openBatch', $event)" />
 
@@ -139,7 +140,6 @@ watch(tab, value => {
 </template>
 
 <style scoped>
-.intake-tabs { justify-content: flex-start; }
 .intake-note { padding: 9px 16px; font-size: 12px; color: var(--muted); }
 .intake-paging { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .intake-wrap { white-space: normal; overflow-wrap: anywhere; }

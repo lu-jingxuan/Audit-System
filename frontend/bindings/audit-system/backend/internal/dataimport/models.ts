@@ -5,6 +5,292 @@
 // @ts-ignore: Unused imports
 import { Create as $Create } from "@wailsio/runtime";
 
+export class AgingBucketTotal {
+    "bucket": string;
+    "amount": string;
+
+    /** Creates a new AgingBucketTotal instance. */
+    constructor($$source: Partial<AgingBucketTotal> = {}) {
+        if (!("bucket" in $$source)) {
+            this["bucket"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new AgingBucketTotal instance from a string or object.
+     */
+    static createFrom($$source: any = {}): AgingBucketTotal {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new AgingBucketTotal($$parsedSource as Partial<AgingBucketTotal>);
+    }
+}
+
+export class AgingLine {
+    "kind": string;
+    "account": string;
+    "code": string;
+    "name": string;
+    "currency": string;
+    "number": string;
+    "original": string;
+    "due": string;
+    "amount": string;
+    "bucket": string;
+    "dueStatus": string;
+    "dateSource": string;
+    "fileName": string;
+    "fileLine": number;
+    "carrySource": string;
+
+    /** Creates a new AgingLine instance. */
+    constructor($$source: Partial<AgingLine> = {}) {
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("code" in $$source)) {
+            this["code"] = "";
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("number" in $$source)) {
+            this["number"] = "";
+        }
+        if (!("original" in $$source)) {
+            this["original"] = "";
+        }
+        if (!("due" in $$source)) {
+            this["due"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("bucket" in $$source)) {
+            this["bucket"] = "";
+        }
+        if (!("dueStatus" in $$source)) {
+            this["dueStatus"] = "";
+        }
+        if (!("dateSource" in $$source)) {
+            this["dateSource"] = "";
+        }
+        if (!("fileName" in $$source)) {
+            this["fileName"] = "";
+        }
+        if (!("fileLine" in $$source)) {
+            this["fileLine"] = 0;
+        }
+        if (!("carrySource" in $$source)) {
+            this["carrySource"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new AgingLine instance from a string or object.
+     */
+    static createFrom($$source: any = {}): AgingLine {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new AgingLine($$parsedSource as Partial<AgingLine>);
+    }
+}
+
+export class AgingLinePage {
+    "records": AgingLine[];
+    "hasMore": boolean;
+
+    /** Creates a new AgingLinePage instance. */
+    constructor($$source: Partial<AgingLinePage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new AgingLinePage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): AgingLinePage {
+        const $$createField0_0 = $$createType1;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new AgingLinePage($$parsedSource as Partial<AgingLinePage>);
+    }
+}
+
+export class AgingRequest {
+    "source": string;
+    "sourceId": number;
+    "carryoverId": number;
+    "cutoff": string;
+    "confirmed": boolean;
+    "fileName": string;
+    "extension": string;
+    "encoded": string;
+
+    /** Creates a new AgingRequest instance. */
+    constructor($$source: Partial<AgingRequest> = {}) {
+        if (!("source" in $$source)) {
+            this["source"] = "";
+        }
+        if (!("sourceId" in $$source)) {
+            this["sourceId"] = 0;
+        }
+        if (!("carryoverId" in $$source)) {
+            this["carryoverId"] = 0;
+        }
+        if (!("cutoff" in $$source)) {
+            this["cutoff"] = "";
+        }
+        if (!("confirmed" in $$source)) {
+            this["confirmed"] = false;
+        }
+        if (!("fileName" in $$source)) {
+            this["fileName"] = "";
+        }
+        if (!("extension" in $$source)) {
+            this["extension"] = "";
+        }
+        if (!("encoded" in $$source)) {
+            this["encoded"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new AgingRequest instance from a string or object.
+     */
+    static createFrom($$source: any = {}): AgingRequest {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new AgingRequest($$parsedSource as Partial<AgingRequest>);
+    }
+}
+
+export class AgingRun {
+    "id": number;
+    "unitName": string;
+    "ledger": string;
+    "basis": string;
+    "layer": string;
+    "cutoff": string;
+    "source": string;
+    "fileName": string;
+    "carryoverId": number;
+    "savedAt": string;
+
+    /** Creates a new AgingRun instance. */
+    constructor($$source: Partial<AgingRun> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("ledger" in $$source)) {
+            this["ledger"] = "";
+        }
+        if (!("basis" in $$source)) {
+            this["basis"] = "";
+        }
+        if (!("layer" in $$source)) {
+            this["layer"] = "";
+        }
+        if (!("cutoff" in $$source)) {
+            this["cutoff"] = "";
+        }
+        if (!("source" in $$source)) {
+            this["source"] = "";
+        }
+        if (!("fileName" in $$source)) {
+            this["fileName"] = "";
+        }
+        if (!("carryoverId" in $$source)) {
+            this["carryoverId"] = 0;
+        }
+        if (!("savedAt" in $$source)) {
+            this["savedAt"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new AgingRun instance from a string or object.
+     */
+    static createFrom($$source: any = {}): AgingRun {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new AgingRun($$parsedSource as Partial<AgingRun>);
+    }
+}
+
+export class AgingTotals {
+    "id": number;
+    "kind": string;
+    "account": string;
+    "currency": string;
+    "buckets": AgingBucketTotal[];
+    "balance": string;
+    "overdue": string;
+
+    /** Creates a new AgingTotals instance. */
+    constructor($$source: Partial<AgingTotals> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("buckets" in $$source)) {
+            this["buckets"] = [];
+        }
+        if (!("balance" in $$source)) {
+            this["balance"] = "";
+        }
+        if (!("overdue" in $$source)) {
+            this["overdue"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new AgingTotals instance from a string or object.
+     */
+    static createFrom($$source: any = {}): AgingTotals {
+        const $$createField4_0 = $$createType3;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("buckets" in $$parsedSource) {
+            $$parsedSource["buckets"] = $$createField4_0($$parsedSource["buckets"]);
+        }
+        return new AgingTotals($$parsedSource as Partial<AgingTotals>);
+    }
+}
+
 export class BalanceBatch {
     "id": number;
     "unitName": string;
@@ -106,7 +392,7 @@ export class BalanceLink {
      * Creates a new BalanceLink instance from a string or object.
      */
     static createFrom($$source: any = {}): BalanceLink {
-        const $$createField8_0 = $$createType1;
+        const $$createField8_0 = $$createType5;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("lines" in $$parsedSource) {
             $$parsedSource["lines"] = $$createField8_0($$parsedSource["lines"]);
@@ -275,6 +561,2180 @@ export class BatchConfirmation {
     }
 }
 
+export class CarryoverLine {
+    "kind": string;
+    "account": string;
+    "code": string;
+    "name": string;
+    "currency": string;
+    "reverse": boolean;
+    "method": string;
+    "previousNumber": string;
+    "previousLine": number;
+    "openingNumber": string;
+    "openingLine": number;
+    "originalDate": string;
+    "amount": string;
+
+    /** Creates a new CarryoverLine instance. */
+    constructor($$source: Partial<CarryoverLine> = {}) {
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("code" in $$source)) {
+            this["code"] = "";
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("reverse" in $$source)) {
+            this["reverse"] = false;
+        }
+        if (!("method" in $$source)) {
+            this["method"] = "";
+        }
+        if (!("previousNumber" in $$source)) {
+            this["previousNumber"] = "";
+        }
+        if (!("previousLine" in $$source)) {
+            this["previousLine"] = 0;
+        }
+        if (!("openingNumber" in $$source)) {
+            this["openingNumber"] = "";
+        }
+        if (!("openingLine" in $$source)) {
+            this["openingLine"] = 0;
+        }
+        if (!("originalDate" in $$source)) {
+            this["originalDate"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CarryoverLine instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CarryoverLine {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new CarryoverLine($$parsedSource as Partial<CarryoverLine>);
+    }
+}
+
+export class CarryoverLinesPage {
+    "records": CarryoverLine[];
+    "hasMore": boolean;
+
+    /** Creates a new CarryoverLinesPage instance. */
+    constructor($$source: Partial<CarryoverLinesPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CarryoverLinesPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CarryoverLinesPage {
+        const $$createField0_0 = $$createType7;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new CarryoverLinesPage($$parsedSource as Partial<CarryoverLinesPage>);
+    }
+}
+
+export class CarryoverReview {
+    "groups": number;
+    "mismatches": number;
+    "confirmed": number;
+    "estimated": number;
+    "pending": number;
+    "unused": number;
+    "reviewKey": string;
+    "existingId": number;
+
+    /** Creates a new CarryoverReview instance. */
+    constructor($$source: Partial<CarryoverReview> = {}) {
+        if (!("groups" in $$source)) {
+            this["groups"] = 0;
+        }
+        if (!("mismatches" in $$source)) {
+            this["mismatches"] = 0;
+        }
+        if (!("confirmed" in $$source)) {
+            this["confirmed"] = 0;
+        }
+        if (!("estimated" in $$source)) {
+            this["estimated"] = 0;
+        }
+        if (!("pending" in $$source)) {
+            this["pending"] = 0;
+        }
+        if (!("unused" in $$source)) {
+            this["unused"] = 0;
+        }
+        if (!("reviewKey" in $$source)) {
+            this["reviewKey"] = "";
+        }
+        if (!("existingId" in $$source)) {
+            this["existingId"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CarryoverReview instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CarryoverReview {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new CarryoverReview($$parsedSource as Partial<CarryoverReview>);
+    }
+}
+
+export class CarryoverRun {
+    "groups": number;
+    "mismatches": number;
+    "confirmed": number;
+    "estimated": number;
+    "pending": number;
+    "unused": number;
+    "id": number;
+    "unitName": string;
+    "ledger": string;
+    "basis": string;
+    "layer": string;
+    "auditYear": number;
+    "fileName": string;
+    "savedAt": string;
+    "fifo": boolean;
+    "assumption": string;
+
+    /** Creates a new CarryoverRun instance. */
+    constructor($$source: Partial<CarryoverRun> = {}) {
+        if (!("groups" in $$source)) {
+            this["groups"] = 0;
+        }
+        if (!("mismatches" in $$source)) {
+            this["mismatches"] = 0;
+        }
+        if (!("confirmed" in $$source)) {
+            this["confirmed"] = 0;
+        }
+        if (!("estimated" in $$source)) {
+            this["estimated"] = 0;
+        }
+        if (!("pending" in $$source)) {
+            this["pending"] = 0;
+        }
+        if (!("unused" in $$source)) {
+            this["unused"] = 0;
+        }
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("ledger" in $$source)) {
+            this["ledger"] = "";
+        }
+        if (!("basis" in $$source)) {
+            this["basis"] = "";
+        }
+        if (!("layer" in $$source)) {
+            this["layer"] = "";
+        }
+        if (!("auditYear" in $$source)) {
+            this["auditYear"] = 0;
+        }
+        if (!("fileName" in $$source)) {
+            this["fileName"] = "";
+        }
+        if (!("savedAt" in $$source)) {
+            this["savedAt"] = "";
+        }
+        if (!("fifo" in $$source)) {
+            this["fifo"] = false;
+        }
+        if (!("assumption" in $$source)) {
+            this["assumption"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CarryoverRun instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CarryoverRun {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new CarryoverRun($$parsedSource as Partial<CarryoverRun>);
+    }
+}
+
+export class CarryoverTotal {
+    "kind": string;
+    "account": string;
+    "code": string;
+    "name": string;
+    "currency": string;
+    "reverse": boolean;
+    "previous": string;
+    "opening": string;
+    "difference": string;
+    "confirmed": string;
+    "estimated": string;
+    "pending": string;
+    "unused": string;
+
+    /** Creates a new CarryoverTotal instance. */
+    constructor($$source: Partial<CarryoverTotal> = {}) {
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("code" in $$source)) {
+            this["code"] = "";
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("reverse" in $$source)) {
+            this["reverse"] = false;
+        }
+        if (!("previous" in $$source)) {
+            this["previous"] = "";
+        }
+        if (!("opening" in $$source)) {
+            this["opening"] = "";
+        }
+        if (!("difference" in $$source)) {
+            this["difference"] = "";
+        }
+        if (!("confirmed" in $$source)) {
+            this["confirmed"] = "";
+        }
+        if (!("estimated" in $$source)) {
+            this["estimated"] = "";
+        }
+        if (!("pending" in $$source)) {
+            this["pending"] = "";
+        }
+        if (!("unused" in $$source)) {
+            this["unused"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CarryoverTotal instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CarryoverTotal {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new CarryoverTotal($$parsedSource as Partial<CarryoverTotal>);
+    }
+}
+
+export class CarryoverTotalsPage {
+    "records": CarryoverTotal[];
+    "hasMore": boolean;
+
+    /** Creates a new CarryoverTotalsPage instance. */
+    constructor($$source: Partial<CarryoverTotalsPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CarryoverTotalsPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CarryoverTotalsPage {
+        const $$createField0_0 = $$createType9;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new CarryoverTotalsPage($$parsedSource as Partial<CarryoverTotalsPage>);
+    }
+}
+
+export class ConfirmationAdjustment {
+    "id": number;
+    "category": string;
+    "amount": string;
+    "explanation": string;
+    "evidence": string;
+    "actor": string;
+    "createdAt": string;
+    "voidedAt": string;
+    "voidedBy": string;
+    "voidReason": string;
+
+    /** Creates a new ConfirmationAdjustment instance. */
+    constructor($$source: Partial<ConfirmationAdjustment> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("category" in $$source)) {
+            this["category"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("explanation" in $$source)) {
+            this["explanation"] = "";
+        }
+        if (!("evidence" in $$source)) {
+            this["evidence"] = "";
+        }
+        if (!("actor" in $$source)) {
+            this["actor"] = "";
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+        if (!("voidedAt" in $$source)) {
+            this["voidedAt"] = "";
+        }
+        if (!("voidedBy" in $$source)) {
+            this["voidedBy"] = "";
+        }
+        if (!("voidReason" in $$source)) {
+            this["voidReason"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAdjustment instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAdjustment {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationAdjustment($$parsedSource as Partial<ConfirmationAdjustment>);
+    }
+}
+
+export class ConfirmationAdjustmentInput {
+    "category": string;
+    "amount": string;
+    "explanation": string;
+    "evidence": string;
+    "actor": string;
+
+    /** Creates a new ConfirmationAdjustmentInput instance. */
+    constructor($$source: Partial<ConfirmationAdjustmentInput> = {}) {
+        if (!("category" in $$source)) {
+            this["category"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("explanation" in $$source)) {
+            this["explanation"] = "";
+        }
+        if (!("evidence" in $$source)) {
+            this["evidence"] = "";
+        }
+        if (!("actor" in $$source)) {
+            this["actor"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAdjustmentInput instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAdjustmentInput {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationAdjustmentInput($$parsedSource as Partial<ConfirmationAdjustmentInput>);
+    }
+}
+
+export class ConfirmationAlternativeInput {
+    "cause": string;
+    "procedure": string;
+    "assignee": string;
+    "dueDate": string;
+    "letterId": number;
+    "assertion": string;
+    "mustReply": boolean;
+
+    /** Creates a new ConfirmationAlternativeInput instance. */
+    constructor($$source: Partial<ConfirmationAlternativeInput> = {}) {
+        if (!("cause" in $$source)) {
+            this["cause"] = "";
+        }
+        if (!("procedure" in $$source)) {
+            this["procedure"] = "";
+        }
+        if (!("assignee" in $$source)) {
+            this["assignee"] = "";
+        }
+        if (!("dueDate" in $$source)) {
+            this["dueDate"] = "";
+        }
+        if (!("letterId" in $$source)) {
+            this["letterId"] = 0;
+        }
+        if (!("assertion" in $$source)) {
+            this["assertion"] = "";
+        }
+        if (!("mustReply" in $$source)) {
+            this["mustReply"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAlternativeInput instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAlternativeInput {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationAlternativeInput($$parsedSource as Partial<ConfirmationAlternativeInput>);
+    }
+}
+
+export class ConfirmationAlternativePlan {
+    "cause": string;
+    "procedure": string;
+    "assignee": string;
+    "dueDate": string;
+
+    /** Creates a new ConfirmationAlternativePlan instance. */
+    constructor($$source: Partial<ConfirmationAlternativePlan> = {}) {
+        if (!("cause" in $$source)) {
+            this["cause"] = "";
+        }
+        if (!("procedure" in $$source)) {
+            this["procedure"] = "";
+        }
+        if (!("assignee" in $$source)) {
+            this["assignee"] = "";
+        }
+        if (!("dueDate" in $$source)) {
+            this["dueDate"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAlternativePlan instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAlternativePlan {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationAlternativePlan($$parsedSource as Partial<ConfirmationAlternativePlan>);
+    }
+}
+
+export class ConfirmationAlternativeReview {
+    "id": number;
+    "reviewer": string;
+    "conclusion": string;
+    "evidence": string;
+    "createdAt": string;
+
+    /** Creates a new ConfirmationAlternativeReview instance. */
+    constructor($$source: Partial<ConfirmationAlternativeReview> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("reviewer" in $$source)) {
+            this["reviewer"] = "";
+        }
+        if (!("conclusion" in $$source)) {
+            this["conclusion"] = "";
+        }
+        if (!("evidence" in $$source)) {
+            this["evidence"] = "";
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAlternativeReview instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAlternativeReview {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationAlternativeReview($$parsedSource as Partial<ConfirmationAlternativeReview>);
+    }
+}
+
+export class ConfirmationAlternativeSource {
+    "letterId": number;
+    "number": string;
+    "unitName": string;
+    "recipient": string;
+    "balance": string;
+    "trigger": string;
+    "returned": boolean;
+
+    /** Creates a new ConfirmationAlternativeSource instance. */
+    constructor($$source: Partial<ConfirmationAlternativeSource> = {}) {
+        if (!("letterId" in $$source)) {
+            this["letterId"] = 0;
+        }
+        if (!("number" in $$source)) {
+            this["number"] = "";
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("recipient" in $$source)) {
+            this["recipient"] = "";
+        }
+        if (!("balance" in $$source)) {
+            this["balance"] = "";
+        }
+        if (!("trigger" in $$source)) {
+            this["trigger"] = "";
+        }
+        if (!("returned" in $$source)) {
+            this["returned"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAlternativeSource instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAlternativeSource {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationAlternativeSource($$parsedSource as Partial<ConfirmationAlternativeSource>);
+    }
+}
+
+export class ConfirmationAlternativeSourcePage {
+    "records": ConfirmationAlternativeSource[];
+    "hasMore": boolean;
+
+    /** Creates a new ConfirmationAlternativeSourcePage instance. */
+    constructor($$source: Partial<ConfirmationAlternativeSourcePage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAlternativeSourcePage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAlternativeSourcePage {
+        const $$createField0_0 = $$createType11;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new ConfirmationAlternativeSourcePage($$parsedSource as Partial<ConfirmationAlternativeSourcePage>);
+    }
+}
+
+export class ConfirmationAlternativeTask {
+    "cause": string;
+    "procedure": string;
+    "assignee": string;
+    "dueDate": string;
+    "id": number;
+    "number": string;
+    "unitName": string;
+    "recipient": string;
+    "currency": string;
+    "amount": string;
+    "covered": string;
+    "uncovered": string;
+    "trigger": string;
+    "assertion": string;
+    "mustReply": boolean;
+    "status": string;
+    "updatedAt": string;
+    "reviewedAt": string;
+
+    /** Creates a new ConfirmationAlternativeTask instance. */
+    constructor($$source: Partial<ConfirmationAlternativeTask> = {}) {
+        if (!("cause" in $$source)) {
+            this["cause"] = "";
+        }
+        if (!("procedure" in $$source)) {
+            this["procedure"] = "";
+        }
+        if (!("assignee" in $$source)) {
+            this["assignee"] = "";
+        }
+        if (!("dueDate" in $$source)) {
+            this["dueDate"] = "";
+        }
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("number" in $$source)) {
+            this["number"] = "";
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("recipient" in $$source)) {
+            this["recipient"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("covered" in $$source)) {
+            this["covered"] = "";
+        }
+        if (!("uncovered" in $$source)) {
+            this["uncovered"] = "";
+        }
+        if (!("trigger" in $$source)) {
+            this["trigger"] = "";
+        }
+        if (!("assertion" in $$source)) {
+            this["assertion"] = "";
+        }
+        if (!("mustReply" in $$source)) {
+            this["mustReply"] = false;
+        }
+        if (!("status" in $$source)) {
+            this["status"] = "";
+        }
+        if (!("updatedAt" in $$source)) {
+            this["updatedAt"] = "";
+        }
+        if (!("reviewedAt" in $$source)) {
+            this["reviewedAt"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAlternativeTask instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAlternativeTask {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationAlternativeTask($$parsedSource as Partial<ConfirmationAlternativeTask>);
+    }
+}
+
+export class ConfirmationAlternativeTaskPage {
+    "records": ConfirmationAlternativeTask[];
+    "hasMore": boolean;
+
+    /** Creates a new ConfirmationAlternativeTaskPage instance. */
+    constructor($$source: Partial<ConfirmationAlternativeTaskPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationAlternativeTaskPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationAlternativeTaskPage {
+        const $$createField0_0 = $$createType13;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new ConfirmationAlternativeTaskPage($$parsedSource as Partial<ConfirmationAlternativeTaskPage>);
+    }
+}
+
+export class ConfirmationBatch {
+    "id": number;
+    "name": string;
+    "cutoff": string;
+    "createdAt": string;
+    "lockedAt": string;
+
+    /** Creates a new ConfirmationBatch instance. */
+    constructor($$source: Partial<ConfirmationBatch> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("cutoff" in $$source)) {
+            this["cutoff"] = "";
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+        if (!("lockedAt" in $$source)) {
+            this["lockedAt"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationBatch instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationBatch {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationBatch($$parsedSource as Partial<ConfirmationBatch>);
+    }
+}
+
+export class ConfirmationCandidate {
+    "id": number;
+    "unitId": number;
+    "unitName": string;
+    "kind": string;
+    "code": string;
+    "name": string;
+    "account": string;
+    "currency": string;
+    "ledger": string;
+    "basis": string;
+    "layer": string;
+    "balance": string;
+    "turnover": string;
+    "agingBand": number;
+    "sources": string;
+    "decision": string;
+    "risk": string;
+    "reason": string;
+
+    /** Creates a new ConfirmationCandidate instance. */
+    constructor($$source: Partial<ConfirmationCandidate> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("unitId" in $$source)) {
+            this["unitId"] = 0;
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("code" in $$source)) {
+            this["code"] = "";
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("ledger" in $$source)) {
+            this["ledger"] = "";
+        }
+        if (!("basis" in $$source)) {
+            this["basis"] = "";
+        }
+        if (!("layer" in $$source)) {
+            this["layer"] = "";
+        }
+        if (!("balance" in $$source)) {
+            this["balance"] = "";
+        }
+        if (!("turnover" in $$source)) {
+            this["turnover"] = "";
+        }
+        if (!("agingBand" in $$source)) {
+            this["agingBand"] = 0;
+        }
+        if (!("sources" in $$source)) {
+            this["sources"] = "";
+        }
+        if (!("decision" in $$source)) {
+            this["decision"] = "";
+        }
+        if (!("risk" in $$source)) {
+            this["risk"] = "";
+        }
+        if (!("reason" in $$source)) {
+            this["reason"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationCandidate instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationCandidate {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationCandidate($$parsedSource as Partial<ConfirmationCandidate>);
+    }
+}
+
+export class ConfirmationCoverage {
+    "total": number;
+    "selected": number;
+    "excluded": number;
+    "pending": number;
+    "lines": ConfirmationCoverageLine[];
+
+    /** Creates a new ConfirmationCoverage instance. */
+    constructor($$source: Partial<ConfirmationCoverage> = {}) {
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+        if (!("selected" in $$source)) {
+            this["selected"] = 0;
+        }
+        if (!("excluded" in $$source)) {
+            this["excluded"] = 0;
+        }
+        if (!("pending" in $$source)) {
+            this["pending"] = 0;
+        }
+        if (!("lines" in $$source)) {
+            this["lines"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationCoverage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationCoverage {
+        const $$createField4_0 = $$createType15;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("lines" in $$parsedSource) {
+            $$parsedSource["lines"] = $$createField4_0($$parsedSource["lines"]);
+        }
+        return new ConfirmationCoverage($$parsedSource as Partial<ConfirmationCoverage>);
+    }
+}
+
+export class ConfirmationCoverageLine {
+    "unitName": string;
+    "kind": string;
+    "currency": string;
+    "ledger": string;
+    "basis": string;
+    "layer": string;
+    "total": number;
+    "selected": number;
+    "population": string;
+    "selectedAmount": string;
+    "coverage": string;
+
+    /** Creates a new ConfirmationCoverageLine instance. */
+    constructor($$source: Partial<ConfirmationCoverageLine> = {}) {
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("ledger" in $$source)) {
+            this["ledger"] = "";
+        }
+        if (!("basis" in $$source)) {
+            this["basis"] = "";
+        }
+        if (!("layer" in $$source)) {
+            this["layer"] = "";
+        }
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+        if (!("selected" in $$source)) {
+            this["selected"] = 0;
+        }
+        if (!("population" in $$source)) {
+            this["population"] = "";
+        }
+        if (!("selectedAmount" in $$source)) {
+            this["selectedAmount"] = "";
+        }
+        if (!("coverage" in $$source)) {
+            this["coverage"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationCoverageLine instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationCoverageLine {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationCoverageLine($$parsedSource as Partial<ConfirmationCoverageLine>);
+    }
+}
+
+export class ConfirmationDifference {
+    "id": number;
+    "letterId": number;
+    "number": string;
+    "unitName": string;
+    "recipient": string;
+    "currency": string;
+    "originalAmount": string;
+    "replyAmount": string;
+    "difference": string;
+    "explained": string;
+    "remaining": string;
+    "receivedOn": string;
+    "receiptEvidence": string;
+    "matchDate": string;
+    "historical": boolean;
+
+    /** Creates a new ConfirmationDifference instance. */
+    constructor($$source: Partial<ConfirmationDifference> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("letterId" in $$source)) {
+            this["letterId"] = 0;
+        }
+        if (!("number" in $$source)) {
+            this["number"] = "";
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("recipient" in $$source)) {
+            this["recipient"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("originalAmount" in $$source)) {
+            this["originalAmount"] = "";
+        }
+        if (!("replyAmount" in $$source)) {
+            this["replyAmount"] = "";
+        }
+        if (!("difference" in $$source)) {
+            this["difference"] = "";
+        }
+        if (!("explained" in $$source)) {
+            this["explained"] = "";
+        }
+        if (!("remaining" in $$source)) {
+            this["remaining"] = "";
+        }
+        if (!("receivedOn" in $$source)) {
+            this["receivedOn"] = "";
+        }
+        if (!("receiptEvidence" in $$source)) {
+            this["receiptEvidence"] = "";
+        }
+        if (!("matchDate" in $$source)) {
+            this["matchDate"] = "";
+        }
+        if (!("historical" in $$source)) {
+            this["historical"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationDifference instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationDifference {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationDifference($$parsedSource as Partial<ConfirmationDifference>);
+    }
+}
+
+export class ConfirmationDifferenceDetail {
+    "summary": ConfirmationDifference;
+    "adjustments": ConfirmationAdjustment[];
+
+    /** Creates a new ConfirmationDifferenceDetail instance. */
+    constructor($$source: Partial<ConfirmationDifferenceDetail> = {}) {
+        if (!("summary" in $$source)) {
+            this["summary"] = (new ConfirmationDifference());
+        }
+        if (!("adjustments" in $$source)) {
+            this["adjustments"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationDifferenceDetail instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationDifferenceDetail {
+        const $$createField0_0 = $$createType16;
+        const $$createField1_0 = $$createType18;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("summary" in $$parsedSource) {
+            $$parsedSource["summary"] = $$createField0_0($$parsedSource["summary"]);
+        }
+        if ("adjustments" in $$parsedSource) {
+            $$parsedSource["adjustments"] = $$createField1_0($$parsedSource["adjustments"]);
+        }
+        return new ConfirmationDifferenceDetail($$parsedSource as Partial<ConfirmationDifferenceDetail>);
+    }
+}
+
+export class ConfirmationDifferencePage {
+    "records": ConfirmationDifference[];
+    "hasMore": boolean;
+
+    /** Creates a new ConfirmationDifferencePage instance. */
+    constructor($$source: Partial<ConfirmationDifferencePage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationDifferencePage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationDifferencePage {
+        const $$createField0_0 = $$createType19;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new ConfirmationDifferencePage($$parsedSource as Partial<ConfirmationDifferencePage>);
+    }
+}
+
+export class ConfirmationFilter {
+    "query": string;
+    "kind": string;
+    "decision": string;
+    "risk": string;
+    "minBalance": string;
+    "minTurnover": string;
+    "minAging": number;
+
+    /** Creates a new ConfirmationFilter instance. */
+    constructor($$source: Partial<ConfirmationFilter> = {}) {
+        if (!("query" in $$source)) {
+            this["query"] = "";
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("decision" in $$source)) {
+            this["decision"] = "";
+        }
+        if (!("risk" in $$source)) {
+            this["risk"] = "";
+        }
+        if (!("minBalance" in $$source)) {
+            this["minBalance"] = "";
+        }
+        if (!("minTurnover" in $$source)) {
+            this["minTurnover"] = "";
+        }
+        if (!("minAging" in $$source)) {
+            this["minAging"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationFilter instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationFilter {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationFilter($$parsedSource as Partial<ConfirmationFilter>);
+    }
+}
+
+export class ConfirmationLetter {
+    "id": number;
+    "candidateId": number;
+    "originalId": number;
+    "originalNumber": string;
+    "number": string;
+    "template": string;
+    "createdAt": string;
+    "snapshot": ConfirmationLetterSnapshot;
+
+    /** Creates a new ConfirmationLetter instance. */
+    constructor($$source: Partial<ConfirmationLetter> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("candidateId" in $$source)) {
+            this["candidateId"] = 0;
+        }
+        if (!("originalId" in $$source)) {
+            this["originalId"] = 0;
+        }
+        if (!("originalNumber" in $$source)) {
+            this["originalNumber"] = "";
+        }
+        if (!("number" in $$source)) {
+            this["number"] = "";
+        }
+        if (!("template" in $$source)) {
+            this["template"] = "";
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+        if (!("snapshot" in $$source)) {
+            this["snapshot"] = (new ConfirmationLetterSnapshot());
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationLetter instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationLetter {
+        const $$createField7_0 = $$createType20;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("snapshot" in $$parsedSource) {
+            $$parsedSource["snapshot"] = $$createField7_0($$parsedSource["snapshot"]);
+        }
+        return new ConfirmationLetter($$parsedSource as Partial<ConfirmationLetter>);
+    }
+}
+
+export class ConfirmationLetterField {
+    "label": string;
+    "value": string;
+
+    /** Creates a new ConfirmationLetterField instance. */
+    constructor($$source: Partial<ConfirmationLetterField> = {}) {
+        if (!("label" in $$source)) {
+            this["label"] = "";
+        }
+        if (!("value" in $$source)) {
+            this["value"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationLetterField instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationLetterField {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationLetterField($$parsedSource as Partial<ConfirmationLetterField>);
+    }
+}
+
+export class ConfirmationLetterPage {
+    "records": ConfirmationLetter[];
+    "hasMore": boolean;
+
+    /** Creates a new ConfirmationLetterPage instance. */
+    constructor($$source: Partial<ConfirmationLetterPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationLetterPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationLetterPage {
+        const $$createField0_0 = $$createType22;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new ConfirmationLetterPage($$parsedSource as Partial<ConfirmationLetterPage>);
+    }
+}
+
+export class ConfirmationLetterSnapshot {
+    "title": string;
+    "recipient": string;
+    "unitName": string;
+    "kind": string;
+    "introduction": string;
+    "fields": ConfirmationLetterField[];
+    "reply": string;
+    "signature": string;
+
+    /** Creates a new ConfirmationLetterSnapshot instance. */
+    constructor($$source: Partial<ConfirmationLetterSnapshot> = {}) {
+        if (!("title" in $$source)) {
+            this["title"] = "";
+        }
+        if (!("recipient" in $$source)) {
+            this["recipient"] = "";
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("introduction" in $$source)) {
+            this["introduction"] = "";
+        }
+        if (!("fields" in $$source)) {
+            this["fields"] = [];
+        }
+        if (!("reply" in $$source)) {
+            this["reply"] = "";
+        }
+        if (!("signature" in $$source)) {
+            this["signature"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationLetterSnapshot instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationLetterSnapshot {
+        const $$createField5_0 = $$createType24;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("fields" in $$parsedSource) {
+            $$parsedSource["fields"] = $$createField5_0($$parsedSource["fields"]);
+        }
+        return new ConfirmationLetterSnapshot($$parsedSource as Partial<ConfirmationLetterSnapshot>);
+    }
+}
+
+export class ConfirmationManual {
+    "unitId": number;
+    "kind": string;
+    "code": string;
+    "name": string;
+    "account": string;
+    "currency": string;
+    "balance": string;
+    "turnover": string;
+
+    /** Creates a new ConfirmationManual instance. */
+    constructor($$source: Partial<ConfirmationManual> = {}) {
+        if (!("unitId" in $$source)) {
+            this["unitId"] = 0;
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("code" in $$source)) {
+            this["code"] = "";
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("balance" in $$source)) {
+            this["balance"] = "";
+        }
+        if (!("turnover" in $$source)) {
+            this["turnover"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationManual instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationManual {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationManual($$parsedSource as Partial<ConfirmationManual>);
+    }
+}
+
+export class ConfirmationPage {
+    "records": ConfirmationCandidate[];
+    "total": number;
+
+    /** Creates a new ConfirmationPage instance. */
+    constructor($$source: Partial<ConfirmationPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationPage {
+        const $$createField0_0 = $$createType26;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new ConfirmationPage($$parsedSource as Partial<ConfirmationPage>);
+    }
+}
+
+export class ConfirmationTrackingEvent {
+    "kind": string;
+    "date": string;
+    "actor": string;
+    "dueDate": string;
+    "trackingNumber": string;
+    "channel": string;
+    "source": string;
+    "evidence": string;
+    "note": string;
+    "amount": string;
+    "outcome": string;
+    "id": number;
+    "letterId": number;
+    "difference": string;
+    "createdAt": string;
+
+    /** Creates a new ConfirmationTrackingEvent instance. */
+    constructor($$source: Partial<ConfirmationTrackingEvent> = {}) {
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("date" in $$source)) {
+            this["date"] = "";
+        }
+        if (!("actor" in $$source)) {
+            this["actor"] = "";
+        }
+        if (!("dueDate" in $$source)) {
+            this["dueDate"] = "";
+        }
+        if (!("trackingNumber" in $$source)) {
+            this["trackingNumber"] = "";
+        }
+        if (!("channel" in $$source)) {
+            this["channel"] = "";
+        }
+        if (!("source" in $$source)) {
+            this["source"] = "";
+        }
+        if (!("evidence" in $$source)) {
+            this["evidence"] = "";
+        }
+        if (!("note" in $$source)) {
+            this["note"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("outcome" in $$source)) {
+            this["outcome"] = "";
+        }
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("letterId" in $$source)) {
+            this["letterId"] = 0;
+        }
+        if (!("difference" in $$source)) {
+            this["difference"] = "";
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationTrackingEvent instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationTrackingEvent {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationTrackingEvent($$parsedSource as Partial<ConfirmationTrackingEvent>);
+    }
+}
+
+export class ConfirmationTrackingInput {
+    "kind": string;
+    "date": string;
+    "actor": string;
+    "dueDate": string;
+    "trackingNumber": string;
+    "channel": string;
+    "source": string;
+    "evidence": string;
+    "note": string;
+    "amount": string;
+    "outcome": string;
+
+    /** Creates a new ConfirmationTrackingInput instance. */
+    constructor($$source: Partial<ConfirmationTrackingInput> = {}) {
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("date" in $$source)) {
+            this["date"] = "";
+        }
+        if (!("actor" in $$source)) {
+            this["actor"] = "";
+        }
+        if (!("dueDate" in $$source)) {
+            this["dueDate"] = "";
+        }
+        if (!("trackingNumber" in $$source)) {
+            this["trackingNumber"] = "";
+        }
+        if (!("channel" in $$source)) {
+            this["channel"] = "";
+        }
+        if (!("source" in $$source)) {
+            this["source"] = "";
+        }
+        if (!("evidence" in $$source)) {
+            this["evidence"] = "";
+        }
+        if (!("note" in $$source)) {
+            this["note"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("outcome" in $$source)) {
+            this["outcome"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationTrackingInput instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationTrackingInput {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationTrackingInput($$parsedSource as Partial<ConfirmationTrackingInput>);
+    }
+}
+
+export class ConfirmationTrackingPage {
+    "records": ConfirmationTrackingRow[];
+    "total": number;
+    "population": number;
+    "sentObjects": number;
+    "receivedObjects": number;
+    "dueLetters": number;
+    "assessments": number;
+
+    /** Creates a new ConfirmationTrackingPage instance. */
+    constructor($$source: Partial<ConfirmationTrackingPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+        if (!("population" in $$source)) {
+            this["population"] = 0;
+        }
+        if (!("sentObjects" in $$source)) {
+            this["sentObjects"] = 0;
+        }
+        if (!("receivedObjects" in $$source)) {
+            this["receivedObjects"] = 0;
+        }
+        if (!("dueLetters" in $$source)) {
+            this["dueLetters"] = 0;
+        }
+        if (!("assessments" in $$source)) {
+            this["assessments"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationTrackingPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationTrackingPage {
+        const $$createField0_0 = $$createType28;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new ConfirmationTrackingPage($$parsedSource as Partial<ConfirmationTrackingPage>);
+    }
+}
+
+export class ConfirmationTrackingRow {
+    "id": number;
+    "unitId": number;
+    "unitName": string;
+    "recipient": string;
+    "number": string;
+    "originalNumber": string;
+    "balance": string;
+    "sentOn": string;
+    "dueDate": string;
+    "trackingNumber": string;
+    "returnedOn": string;
+    "receivedOn": string;
+    "match": string;
+    "replyAmount": string;
+    "replyDifference": string;
+    "reliability": string;
+    "currentBalance": string;
+    "balanceDifference": string;
+    "assessment": string;
+    "chases": number;
+    "due": boolean;
+    "superseded": boolean;
+
+    /** Creates a new ConfirmationTrackingRow instance. */
+    constructor($$source: Partial<ConfirmationTrackingRow> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("unitId" in $$source)) {
+            this["unitId"] = 0;
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("recipient" in $$source)) {
+            this["recipient"] = "";
+        }
+        if (!("number" in $$source)) {
+            this["number"] = "";
+        }
+        if (!("originalNumber" in $$source)) {
+            this["originalNumber"] = "";
+        }
+        if (!("balance" in $$source)) {
+            this["balance"] = "";
+        }
+        if (!("sentOn" in $$source)) {
+            this["sentOn"] = "";
+        }
+        if (!("dueDate" in $$source)) {
+            this["dueDate"] = "";
+        }
+        if (!("trackingNumber" in $$source)) {
+            this["trackingNumber"] = "";
+        }
+        if (!("returnedOn" in $$source)) {
+            this["returnedOn"] = "";
+        }
+        if (!("receivedOn" in $$source)) {
+            this["receivedOn"] = "";
+        }
+        if (!("match" in $$source)) {
+            this["match"] = "";
+        }
+        if (!("replyAmount" in $$source)) {
+            this["replyAmount"] = "";
+        }
+        if (!("replyDifference" in $$source)) {
+            this["replyDifference"] = "";
+        }
+        if (!("reliability" in $$source)) {
+            this["reliability"] = "";
+        }
+        if (!("currentBalance" in $$source)) {
+            this["currentBalance"] = "";
+        }
+        if (!("balanceDifference" in $$source)) {
+            this["balanceDifference"] = "";
+        }
+        if (!("assessment" in $$source)) {
+            this["assessment"] = "";
+        }
+        if (!("chases" in $$source)) {
+            this["chases"] = 0;
+        }
+        if (!("due" in $$source)) {
+            this["due"] = false;
+        }
+        if (!("superseded" in $$source)) {
+            this["superseded"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationTrackingRow instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationTrackingRow {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationTrackingRow($$parsedSource as Partial<ConfirmationTrackingRow>);
+    }
+}
+
+export class ConfirmationVerification {
+    "candidate": ConfirmationCandidate;
+    "fields": ConfirmationVerificationInput;
+    "updatedAt": string;
+    "verifiedAt": string;
+    "status": string;
+    "missing": string[];
+    "duplicates": string[];
+
+    /** Creates a new ConfirmationVerification instance. */
+    constructor($$source: Partial<ConfirmationVerification> = {}) {
+        if (!("candidate" in $$source)) {
+            this["candidate"] = (new ConfirmationCandidate());
+        }
+        if (!("fields" in $$source)) {
+            this["fields"] = (new ConfirmationVerificationInput());
+        }
+        if (!("updatedAt" in $$source)) {
+            this["updatedAt"] = "";
+        }
+        if (!("verifiedAt" in $$source)) {
+            this["verifiedAt"] = "";
+        }
+        if (!("status" in $$source)) {
+            this["status"] = "";
+        }
+        if (!("missing" in $$source)) {
+            this["missing"] = [];
+        }
+        if (!("duplicates" in $$source)) {
+            this["duplicates"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationVerification instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationVerification {
+        const $$createField0_0 = $$createType25;
+        const $$createField1_0 = $$createType29;
+        const $$createField5_0 = $$createType30;
+        const $$createField6_0 = $$createType30;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("candidate" in $$parsedSource) {
+            $$parsedSource["candidate"] = $$createField0_0($$parsedSource["candidate"]);
+        }
+        if ("fields" in $$parsedSource) {
+            $$parsedSource["fields"] = $$createField1_0($$parsedSource["fields"]);
+        }
+        if ("missing" in $$parsedSource) {
+            $$parsedSource["missing"] = $$createField5_0($$parsedSource["missing"]);
+        }
+        if ("duplicates" in $$parsedSource) {
+            $$parsedSource["duplicates"] = $$createField6_0($$parsedSource["duplicates"]);
+        }
+        return new ConfirmationVerification($$parsedSource as Partial<ConfirmationVerification>);
+    }
+}
+
+export class ConfirmationVerificationInput {
+    "recipient": string;
+    "address": string;
+    "contact": string;
+    "contactDetail": string;
+    "accountNumber": string;
+    "confirmationDate": string;
+    "matters": string;
+    "verifiedBy": string;
+    "independentSource": string;
+    "evidence": string;
+
+    /** Creates a new ConfirmationVerificationInput instance. */
+    constructor($$source: Partial<ConfirmationVerificationInput> = {}) {
+        if (!("recipient" in $$source)) {
+            this["recipient"] = "";
+        }
+        if (!("address" in $$source)) {
+            this["address"] = "";
+        }
+        if (!("contact" in $$source)) {
+            this["contact"] = "";
+        }
+        if (!("contactDetail" in $$source)) {
+            this["contactDetail"] = "";
+        }
+        if (!("accountNumber" in $$source)) {
+            this["accountNumber"] = "";
+        }
+        if (!("confirmationDate" in $$source)) {
+            this["confirmationDate"] = "";
+        }
+        if (!("matters" in $$source)) {
+            this["matters"] = "";
+        }
+        if (!("verifiedBy" in $$source)) {
+            this["verifiedBy"] = "";
+        }
+        if (!("independentSource" in $$source)) {
+            this["independentSource"] = "";
+        }
+        if (!("evidence" in $$source)) {
+            this["evidence"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationVerificationInput instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationVerificationInput {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new ConfirmationVerificationInput($$parsedSource as Partial<ConfirmationVerificationInput>);
+    }
+}
+
+export class ConfirmationVerificationPage {
+    "records": ConfirmationVerification[];
+    "total": number;
+    "population": number;
+    "verified": number;
+    "missing": number;
+    "duplicates": number;
+
+    /** Creates a new ConfirmationVerificationPage instance. */
+    constructor($$source: Partial<ConfirmationVerificationPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+        if (!("population" in $$source)) {
+            this["population"] = 0;
+        }
+        if (!("verified" in $$source)) {
+            this["verified"] = 0;
+        }
+        if (!("missing" in $$source)) {
+            this["missing"] = 0;
+        }
+        if (!("duplicates" in $$source)) {
+            this["duplicates"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new ConfirmationVerificationPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): ConfirmationVerificationPage {
+        const $$createField0_0 = $$createType32;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new ConfirmationVerificationPage($$parsedSource as Partial<ConfirmationVerificationPage>);
+    }
+}
+
+export class CounterpartyAccount {
+    "kind": string;
+    "account": string;
+    "currency": string;
+    "reverseClosing": string;
+    "opening": string;
+    "debit": string;
+    "credit": string;
+    "closing": string;
+    "adjustment": string;
+    "allowance": string;
+    "net": string;
+    "reported": string;
+    "difference": string;
+
+    /** Creates a new CounterpartyAccount instance. */
+    constructor($$source: Partial<CounterpartyAccount> = {}) {
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("reverseClosing" in $$source)) {
+            this["reverseClosing"] = "";
+        }
+        if (!("opening" in $$source)) {
+            this["opening"] = "";
+        }
+        if (!("debit" in $$source)) {
+            this["debit"] = "";
+        }
+        if (!("credit" in $$source)) {
+            this["credit"] = "";
+        }
+        if (!("closing" in $$source)) {
+            this["closing"] = "";
+        }
+        if (!("adjustment" in $$source)) {
+            this["adjustment"] = "";
+        }
+        if (!("allowance" in $$source)) {
+            this["allowance"] = "";
+        }
+        if (!("net" in $$source)) {
+            this["net"] = "";
+        }
+        if (!("reported" in $$source)) {
+            this["reported"] = "";
+        }
+        if (!("difference" in $$source)) {
+            this["difference"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CounterpartyAccount instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CounterpartyAccount {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new CounterpartyAccount($$parsedSource as Partial<CounterpartyAccount>);
+    }
+}
+
+export class CounterpartyBatch {
+    "id": number;
+    "unitName": string;
+    "ledger": string;
+    "basis": string;
+    "layer": string;
+    "startDate": string;
+    "endDate": string;
+    "fileName": string;
+    "rows": number;
+    "accounts": CounterpartyAccount[];
+
+    /** Creates a new CounterpartyBatch instance. */
+    constructor($$source: Partial<CounterpartyBatch> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("ledger" in $$source)) {
+            this["ledger"] = "";
+        }
+        if (!("basis" in $$source)) {
+            this["basis"] = "";
+        }
+        if (!("layer" in $$source)) {
+            this["layer"] = "";
+        }
+        if (!("startDate" in $$source)) {
+            this["startDate"] = "";
+        }
+        if (!("endDate" in $$source)) {
+            this["endDate"] = "";
+        }
+        if (!("fileName" in $$source)) {
+            this["fileName"] = "";
+        }
+        if (!("rows" in $$source)) {
+            this["rows"] = 0;
+        }
+        if (!("accounts" in $$source)) {
+            this["accounts"] = [];
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CounterpartyBatch instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CounterpartyBatch {
+        const $$createField9_0 = $$createType34;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("accounts" in $$parsedSource) {
+            $$parsedSource["accounts"] = $$createField9_0($$parsedSource["accounts"]);
+        }
+        return new CounterpartyBatch($$parsedSource as Partial<CounterpartyBatch>);
+    }
+}
+
+export class CounterpartyLine {
+    "fileLine": number;
+    "name": string;
+    "opening": string;
+    "debit": string;
+    "credit": string;
+    "closing": string;
+    "adjustment": string;
+    "allowance": string;
+    "net": string;
+    "reported": string;
+    "difference": string;
+
+    /** Creates a new CounterpartyLine instance. */
+    constructor($$source: Partial<CounterpartyLine> = {}) {
+        if (!("fileLine" in $$source)) {
+            this["fileLine"] = 0;
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("opening" in $$source)) {
+            this["opening"] = "";
+        }
+        if (!("debit" in $$source)) {
+            this["debit"] = "";
+        }
+        if (!("credit" in $$source)) {
+            this["credit"] = "";
+        }
+        if (!("closing" in $$source)) {
+            this["closing"] = "";
+        }
+        if (!("adjustment" in $$source)) {
+            this["adjustment"] = "";
+        }
+        if (!("allowance" in $$source)) {
+            this["allowance"] = "";
+        }
+        if (!("net" in $$source)) {
+            this["net"] = "";
+        }
+        if (!("reported" in $$source)) {
+            this["reported"] = "";
+        }
+        if (!("difference" in $$source)) {
+            this["difference"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CounterpartyLine instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CounterpartyLine {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new CounterpartyLine($$parsedSource as Partial<CounterpartyLine>);
+    }
+}
+
+export class CounterpartyLinePage {
+    "records": CounterpartyLine[];
+    "hasMore": boolean;
+
+    /** Creates a new CounterpartyLinePage instance. */
+    constructor($$source: Partial<CounterpartyLinePage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CounterpartyLinePage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CounterpartyLinePage {
+        const $$createField0_0 = $$createType36;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new CounterpartyLinePage($$parsedSource as Partial<CounterpartyLinePage>);
+    }
+}
+
+export class CounterpartyPage {
+    "records": CounterpartySummary[];
+    "hasMore": boolean;
+
+    /** Creates a new CounterpartyPage instance. */
+    constructor($$source: Partial<CounterpartyPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CounterpartyPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CounterpartyPage {
+        const $$createField0_0 = $$createType38;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new CounterpartyPage($$parsedSource as Partial<CounterpartyPage>);
+    }
+}
+
+export class CounterpartySummary {
+    "id": number;
+    "code": string;
+    "name": string;
+    "rows": number;
+    "reverse": boolean;
+    "sharedName": boolean;
+    "kind": string;
+    "account": string;
+    "currency": string;
+    "reverseClosing": string;
+    "opening": string;
+    "debit": string;
+    "credit": string;
+    "closing": string;
+    "adjustment": string;
+    "allowance": string;
+    "net": string;
+    "reported": string;
+    "difference": string;
+
+    /** Creates a new CounterpartySummary instance. */
+    constructor($$source: Partial<CounterpartySummary> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("code" in $$source)) {
+            this["code"] = "";
+        }
+        if (!("name" in $$source)) {
+            this["name"] = "";
+        }
+        if (!("rows" in $$source)) {
+            this["rows"] = 0;
+        }
+        if (!("reverse" in $$source)) {
+            this["reverse"] = false;
+        }
+        if (!("sharedName" in $$source)) {
+            this["sharedName"] = false;
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("reverseClosing" in $$source)) {
+            this["reverseClosing"] = "";
+        }
+        if (!("opening" in $$source)) {
+            this["opening"] = "";
+        }
+        if (!("debit" in $$source)) {
+            this["debit"] = "";
+        }
+        if (!("credit" in $$source)) {
+            this["credit"] = "";
+        }
+        if (!("closing" in $$source)) {
+            this["closing"] = "";
+        }
+        if (!("adjustment" in $$source)) {
+            this["adjustment"] = "";
+        }
+        if (!("allowance" in $$source)) {
+            this["allowance"] = "";
+        }
+        if (!("net" in $$source)) {
+            this["net"] = "";
+        }
+        if (!("reported" in $$source)) {
+            this["reported"] = "";
+        }
+        if (!("difference" in $$source)) {
+            this["difference"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new CounterpartySummary instance from a string or object.
+     */
+    static createFrom($$source: any = {}): CounterpartySummary {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new CounterpartySummary($$parsedSource as Partial<CounterpartySummary>);
+    }
+}
+
 export class Issue {
     "line": number;
     "voucher": string;
@@ -301,6 +2761,435 @@ export class Issue {
     static createFrom($$source: any = {}): Issue {
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         return new Issue($$parsedSource as Partial<Issue>);
+    }
+}
+
+export class LargeSampleCoverage {
+    "unitName": string;
+    "ledgerCode": string;
+    "basis": string;
+    "layer": string;
+    "amount": string;
+
+    /** Creates a new LargeSampleCoverage instance. */
+    constructor($$source: Partial<LargeSampleCoverage> = {}) {
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("ledgerCode" in $$source)) {
+            this["ledgerCode"] = "";
+        }
+        if (!("basis" in $$source)) {
+            this["basis"] = "";
+        }
+        if (!("layer" in $$source)) {
+            this["layer"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new LargeSampleCoverage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): LargeSampleCoverage {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new LargeSampleCoverage($$parsedSource as Partial<LargeSampleCoverage>);
+    }
+}
+
+export class LargeSampleCriteria {
+    "unitId": number;
+    "ledgerCode": string;
+    "startDate": string;
+    "endDate": string;
+    "direction": string;
+    "threshold": string;
+    "reason": string;
+
+    /** Creates a new LargeSampleCriteria instance. */
+    constructor($$source: Partial<LargeSampleCriteria> = {}) {
+        if (!("unitId" in $$source)) {
+            this["unitId"] = 0;
+        }
+        if (!("ledgerCode" in $$source)) {
+            this["ledgerCode"] = "";
+        }
+        if (!("startDate" in $$source)) {
+            this["startDate"] = "";
+        }
+        if (!("endDate" in $$source)) {
+            this["endDate"] = "";
+        }
+        if (!("direction" in $$source)) {
+            this["direction"] = "";
+        }
+        if (!("threshold" in $$source)) {
+            this["threshold"] = "";
+        }
+        if (!("reason" in $$source)) {
+            this["reason"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new LargeSampleCriteria instance from a string or object.
+     */
+    static createFrom($$source: any = {}): LargeSampleCriteria {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new LargeSampleCriteria($$parsedSource as Partial<LargeSampleCriteria>);
+    }
+}
+
+export class LargeSampleHit {
+    "amount": string;
+    "fileLine": number;
+    "voucherDate": string;
+    "voucherNo": string;
+    "ordinal": string;
+    "accountCode": string;
+    "summary": string;
+    "debit": string;
+    "credit": string;
+
+    /** Creates a new LargeSampleHit instance. */
+    constructor($$source: Partial<LargeSampleHit> = {}) {
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("fileLine" in $$source)) {
+            this["fileLine"] = 0;
+        }
+        if (!("voucherDate" in $$source)) {
+            this["voucherDate"] = "";
+        }
+        if (!("voucherNo" in $$source)) {
+            this["voucherNo"] = "";
+        }
+        if (!("ordinal" in $$source)) {
+            this["ordinal"] = "";
+        }
+        if (!("accountCode" in $$source)) {
+            this["accountCode"] = "";
+        }
+        if (!("summary" in $$source)) {
+            this["summary"] = "";
+        }
+        if (!("debit" in $$source)) {
+            this["debit"] = "";
+        }
+        if (!("credit" in $$source)) {
+            this["credit"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new LargeSampleHit instance from a string or object.
+     */
+    static createFrom($$source: any = {}): LargeSampleHit {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new LargeSampleHit($$parsedSource as Partial<LargeSampleHit>);
+    }
+}
+
+export class LargeSamplePage {
+    "samples": LargeVoucherSample[];
+    "coverage": LargeSampleCoverage[];
+    "total": number;
+    "hitCount": number;
+    "snapshot": string;
+
+    /** Creates a new LargeSamplePage instance. */
+    constructor($$source: Partial<LargeSamplePage> = {}) {
+        if (!("samples" in $$source)) {
+            this["samples"] = [];
+        }
+        if (!("coverage" in $$source)) {
+            this["coverage"] = [];
+        }
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+        if (!("hitCount" in $$source)) {
+            this["hitCount"] = 0;
+        }
+        if (!("snapshot" in $$source)) {
+            this["snapshot"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new LargeSamplePage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): LargeSamplePage {
+        const $$createField0_0 = $$createType40;
+        const $$createField1_0 = $$createType42;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("samples" in $$parsedSource) {
+            $$parsedSource["samples"] = $$createField0_0($$parsedSource["samples"]);
+        }
+        if ("coverage" in $$parsedSource) {
+            $$parsedSource["coverage"] = $$createField1_0($$parsedSource["coverage"]);
+        }
+        return new LargeSamplePage($$parsedSource as Partial<LargeSamplePage>);
+    }
+}
+
+export class LargeSampleRun {
+    "id": number;
+    "createdAt": string;
+    "criteria": LargeSampleCriteria;
+    "total": number;
+
+    /** Creates a new LargeSampleRun instance. */
+    constructor($$source: Partial<LargeSampleRun> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+        if (!("criteria" in $$source)) {
+            this["criteria"] = (new LargeSampleCriteria());
+        }
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new LargeSampleRun instance from a string or object.
+     */
+    static createFrom($$source: any = {}): LargeSampleRun {
+        const $$createField2_0 = $$createType43;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("criteria" in $$parsedSource) {
+            $$parsedSource["criteria"] = $$createField2_0($$parsedSource["criteria"]);
+        }
+        return new LargeSampleRun($$parsedSource as Partial<LargeSampleRun>);
+    }
+}
+
+export class LargeVoucherSample {
+    "id": number;
+    "batchId": number;
+    "unitName": string;
+    "ledgerCode": string;
+    "fileName": string;
+    "voucherDate": string;
+    "voucherNo": string;
+    "coverageAmount": string;
+    "hits": LargeSampleHit[];
+    "note": string;
+    "noteAt": string;
+    "inspection": SampleInspection | null;
+
+    /** Creates a new LargeVoucherSample instance. */
+    constructor($$source: Partial<LargeVoucherSample> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("batchId" in $$source)) {
+            this["batchId"] = 0;
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("ledgerCode" in $$source)) {
+            this["ledgerCode"] = "";
+        }
+        if (!("fileName" in $$source)) {
+            this["fileName"] = "";
+        }
+        if (!("voucherDate" in $$source)) {
+            this["voucherDate"] = "";
+        }
+        if (!("voucherNo" in $$source)) {
+            this["voucherNo"] = "";
+        }
+        if (!("coverageAmount" in $$source)) {
+            this["coverageAmount"] = "";
+        }
+        if (!("hits" in $$source)) {
+            this["hits"] = [];
+        }
+        if (!("note" in $$source)) {
+            this["note"] = "";
+        }
+        if (!("noteAt" in $$source)) {
+            this["noteAt"] = "";
+        }
+        if (!("inspection" in $$source)) {
+            this["inspection"] = null;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new LargeVoucherSample instance from a string or object.
+     */
+    static createFrom($$source: any = {}): LargeVoucherSample {
+        const $$createField8_0 = $$createType45;
+        const $$createField11_0 = $$createType47;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("hits" in $$parsedSource) {
+            $$parsedSource["hits"] = $$createField8_0($$parsedSource["hits"]);
+        }
+        if ("inspection" in $$parsedSource) {
+            $$parsedSource["inspection"] = $$createField11_0($$parsedSource["inspection"]);
+        }
+        return new LargeVoucherSample($$parsedSource as Partial<LargeVoucherSample>);
+    }
+}
+
+export class RandomSampleCriteria {
+    "unitId": number;
+    "ledgerCode": string;
+    "startDate": string;
+    "endDate": string;
+    "seed": string;
+    "count": number;
+    "reason": string;
+
+    /** Creates a new RandomSampleCriteria instance. */
+    constructor($$source: Partial<RandomSampleCriteria> = {}) {
+        if (!("unitId" in $$source)) {
+            this["unitId"] = 0;
+        }
+        if (!("ledgerCode" in $$source)) {
+            this["ledgerCode"] = "";
+        }
+        if (!("startDate" in $$source)) {
+            this["startDate"] = "";
+        }
+        if (!("endDate" in $$source)) {
+            this["endDate"] = "";
+        }
+        if (!("seed" in $$source)) {
+            this["seed"] = "";
+        }
+        if (!("count" in $$source)) {
+            this["count"] = 0;
+        }
+        if (!("reason" in $$source)) {
+            this["reason"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new RandomSampleCriteria instance from a string or object.
+     */
+    static createFrom($$source: any = {}): RandomSampleCriteria {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new RandomSampleCriteria($$parsedSource as Partial<RandomSampleCriteria>);
+    }
+}
+
+export class RandomSamplePreview {
+    "samples": LargeVoucherSample[];
+    "coverage": LargeSampleCoverage[];
+    "total": number;
+    "hitCount": number;
+    "snapshot": string;
+    "populationCount": number;
+    "algorithm": string;
+
+    /** Creates a new RandomSamplePreview instance. */
+    constructor($$source: Partial<RandomSamplePreview> = {}) {
+        if (!("samples" in $$source)) {
+            this["samples"] = [];
+        }
+        if (!("coverage" in $$source)) {
+            this["coverage"] = [];
+        }
+        if (!("total" in $$source)) {
+            this["total"] = 0;
+        }
+        if (!("hitCount" in $$source)) {
+            this["hitCount"] = 0;
+        }
+        if (!("snapshot" in $$source)) {
+            this["snapshot"] = "";
+        }
+        if (!("populationCount" in $$source)) {
+            this["populationCount"] = 0;
+        }
+        if (!("algorithm" in $$source)) {
+            this["algorithm"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new RandomSamplePreview instance from a string or object.
+     */
+    static createFrom($$source: any = {}): RandomSamplePreview {
+        const $$createField0_0 = $$createType40;
+        const $$createField1_0 = $$createType42;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("samples" in $$parsedSource) {
+            $$parsedSource["samples"] = $$createField0_0($$parsedSource["samples"]);
+        }
+        if ("coverage" in $$parsedSource) {
+            $$parsedSource["coverage"] = $$createField1_0($$parsedSource["coverage"]);
+        }
+        return new RandomSamplePreview($$parsedSource as Partial<RandomSamplePreview>);
+    }
+}
+
+export class RandomSampleRun {
+    "id": number;
+    "createdAt": string;
+    "criteria": RandomSampleCriteria;
+    "populationCount": number;
+    "algorithm": string;
+
+    /** Creates a new RandomSampleRun instance. */
+    constructor($$source: Partial<RandomSampleRun> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+        if (!("criteria" in $$source)) {
+            this["criteria"] = (new RandomSampleCriteria());
+        }
+        if (!("populationCount" in $$source)) {
+            this["populationCount"] = 0;
+        }
+        if (!("algorithm" in $$source)) {
+            this["algorithm"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new RandomSampleRun instance from a string or object.
+     */
+    static createFrom($$source: any = {}): RandomSampleRun {
+        const $$createField2_0 = $$createType48;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("criteria" in $$parsedSource) {
+            $$parsedSource["criteria"] = $$createField2_0($$parsedSource["criteria"]);
+        }
+        return new RandomSampleRun($$parsedSource as Partial<RandomSampleRun>);
     }
 }
 
@@ -364,12 +3253,381 @@ export class Report {
      * Creates a new Report instance from a string or object.
      */
     static createFrom($$source: any = {}): Report {
-        const $$createField8_0 = $$createType3;
+        const $$createField8_0 = $$createType50;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("issues" in $$parsedSource) {
             $$parsedSource["issues"] = $$createField8_0($$parsedSource["issues"]);
         }
         return new Report($$parsedSource as Partial<Report>);
+    }
+}
+
+export class SampleEvidence {
+    "kind": string;
+    "reference": string;
+    "missing": boolean;
+
+    /** Creates a new SampleEvidence instance. */
+    constructor($$source: Partial<SampleEvidence> = {}) {
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("reference" in $$source)) {
+            this["reference"] = "";
+        }
+        if (!("missing" in $$source)) {
+            this["missing"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SampleEvidence instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SampleEvidence {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new SampleEvidence($$parsedSource as Partial<SampleEvidence>);
+    }
+}
+
+export class SampleInspection {
+    "fileLines": number[];
+    "steps": string;
+    "examiner": string;
+    "date": string;
+    "conclusion": string;
+    "difference": string;
+    "followUp": string;
+    "evidence": SampleEvidence[];
+    "status": string;
+    "updatedAt": string;
+
+    /** Creates a new SampleInspection instance. */
+    constructor($$source: Partial<SampleInspection> = {}) {
+        if (!("fileLines" in $$source)) {
+            this["fileLines"] = [];
+        }
+        if (!("steps" in $$source)) {
+            this["steps"] = "";
+        }
+        if (!("examiner" in $$source)) {
+            this["examiner"] = "";
+        }
+        if (!("date" in $$source)) {
+            this["date"] = "";
+        }
+        if (!("conclusion" in $$source)) {
+            this["conclusion"] = "";
+        }
+        if (!("difference" in $$source)) {
+            this["difference"] = "";
+        }
+        if (!("followUp" in $$source)) {
+            this["followUp"] = "";
+        }
+        if (!("evidence" in $$source)) {
+            this["evidence"] = [];
+        }
+        if (!("status" in $$source)) {
+            this["status"] = "";
+        }
+        if (!("updatedAt" in $$source)) {
+            this["updatedAt"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SampleInspection instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SampleInspection {
+        const $$createField0_0 = $$createType51;
+        const $$createField7_0 = $$createType53;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("fileLines" in $$parsedSource) {
+            $$parsedSource["fileLines"] = $$createField0_0($$parsedSource["fileLines"]);
+        }
+        if ("evidence" in $$parsedSource) {
+            $$parsedSource["evidence"] = $$createField7_0($$parsedSource["evidence"]);
+        }
+        return new SampleInspection($$parsedSource as Partial<SampleInspection>);
+    }
+}
+
+export class SettlementAllocation {
+    "id": number;
+    "documentNumber": string;
+    "documentDate": string;
+    "amount": string;
+    "note": string;
+    "createdAt": string;
+    "reversedAt": string;
+    "reversalReason": string;
+
+    /** Creates a new SettlementAllocation instance. */
+    constructor($$source: Partial<SettlementAllocation> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("documentNumber" in $$source)) {
+            this["documentNumber"] = "";
+        }
+        if (!("documentDate" in $$source)) {
+            this["documentDate"] = "";
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("note" in $$source)) {
+            this["note"] = "";
+        }
+        if (!("createdAt" in $$source)) {
+            this["createdAt"] = "";
+        }
+        if (!("reversedAt" in $$source)) {
+            this["reversedAt"] = "";
+        }
+        if (!("reversalReason" in $$source)) {
+            this["reversalReason"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SettlementAllocation instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SettlementAllocation {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new SettlementAllocation($$parsedSource as Partial<SettlementAllocation>);
+    }
+}
+
+export class SettlementHistory {
+    "records": SettlementAllocation[];
+    "hasMore": boolean;
+
+    /** Creates a new SettlementHistory instance. */
+    constructor($$source: Partial<SettlementHistory> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SettlementHistory instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SettlementHistory {
+        const $$createField0_0 = $$createType55;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new SettlementHistory($$parsedSource as Partial<SettlementHistory>);
+    }
+}
+
+export class SettlementInput {
+    "documentId": number;
+    "amount": string;
+
+    /** Creates a new SettlementInput instance. */
+    constructor($$source: Partial<SettlementInput> = {}) {
+        if (!("documentId" in $$source)) {
+            this["documentId"] = 0;
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SettlementInput instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SettlementInput {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new SettlementInput($$parsedSource as Partial<SettlementInput>);
+    }
+}
+
+export class SettlementItem {
+    "id": number;
+    "kind": string;
+    "account": string;
+    "partyCode": string;
+    "partyName": string;
+    "currency": string;
+    "number": string;
+    "date": string;
+    "fileName": string;
+    "fileLine": number;
+    "amount": string;
+    "available": string;
+
+    /** Creates a new SettlementItem instance. */
+    constructor($$source: Partial<SettlementItem> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("kind" in $$source)) {
+            this["kind"] = "";
+        }
+        if (!("account" in $$source)) {
+            this["account"] = "";
+        }
+        if (!("partyCode" in $$source)) {
+            this["partyCode"] = "";
+        }
+        if (!("partyName" in $$source)) {
+            this["partyName"] = "";
+        }
+        if (!("currency" in $$source)) {
+            this["currency"] = "";
+        }
+        if (!("number" in $$source)) {
+            this["number"] = "";
+        }
+        if (!("date" in $$source)) {
+            this["date"] = "";
+        }
+        if (!("fileName" in $$source)) {
+            this["fileName"] = "";
+        }
+        if (!("fileLine" in $$source)) {
+            this["fileLine"] = 0;
+        }
+        if (!("amount" in $$source)) {
+            this["amount"] = "";
+        }
+        if (!("available" in $$source)) {
+            this["available"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SettlementItem instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SettlementItem {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new SettlementItem($$parsedSource as Partial<SettlementItem>);
+    }
+}
+
+export class SettlementPage {
+    "records": SettlementItem[];
+    "hasMore": boolean;
+
+    /** Creates a new SettlementPage instance. */
+    constructor($$source: Partial<SettlementPage> = {}) {
+        if (!("records" in $$source)) {
+            this["records"] = [];
+        }
+        if (!("hasMore" in $$source)) {
+            this["hasMore"] = false;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SettlementPage instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SettlementPage {
+        const $$createField0_0 = $$createType57;
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        if ("records" in $$parsedSource) {
+            $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
+        }
+        return new SettlementPage($$parsedSource as Partial<SettlementPage>);
+    }
+}
+
+export class SettlementReview {
+    "documents": number;
+    "payments": number;
+    "reviewKey": string;
+    "existingScope": number;
+
+    /** Creates a new SettlementReview instance. */
+    constructor($$source: Partial<SettlementReview> = {}) {
+        if (!("documents" in $$source)) {
+            this["documents"] = 0;
+        }
+        if (!("payments" in $$source)) {
+            this["payments"] = 0;
+        }
+        if (!("reviewKey" in $$source)) {
+            this["reviewKey"] = "";
+        }
+        if (!("existingScope" in $$source)) {
+            this["existingScope"] = 0;
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SettlementReview instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SettlementReview {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new SettlementReview($$parsedSource as Partial<SettlementReview>);
+    }
+}
+
+export class SettlementScope {
+    "id": number;
+    "unitName": string;
+    "ledger": string;
+    "basis": string;
+    "layer": string;
+    "startDate": string;
+    "endDate": string;
+
+    /** Creates a new SettlementScope instance. */
+    constructor($$source: Partial<SettlementScope> = {}) {
+        if (!("id" in $$source)) {
+            this["id"] = 0;
+        }
+        if (!("unitName" in $$source)) {
+            this["unitName"] = "";
+        }
+        if (!("ledger" in $$source)) {
+            this["ledger"] = "";
+        }
+        if (!("basis" in $$source)) {
+            this["basis"] = "";
+        }
+        if (!("layer" in $$source)) {
+            this["layer"] = "";
+        }
+        if (!("startDate" in $$source)) {
+            this["startDate"] = "";
+        }
+        if (!("endDate" in $$source)) {
+            this["endDate"] = "";
+        }
+
+        Object.assign(this, $$source);
+    }
+
+    /**
+     * Creates a new SettlementScope instance from a string or object.
+     */
+    static createFrom($$source: any = {}): SettlementScope {
+        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
+        return new SettlementScope($$parsedSource as Partial<SettlementScope>);
     }
 }
 
@@ -462,7 +3720,7 @@ export class VoucherCheckPage {
      * Creates a new VoucherCheckPage instance from a string or object.
      */
     static createFrom($$source: any = {}): VoucherCheckPage {
-        const $$createField0_0 = $$createType5;
+        const $$createField0_0 = $$createType59;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("records" in $$parsedSource) {
             $$parsedSource["records"] = $$createField0_0($$parsedSource["records"]);
@@ -515,7 +3773,7 @@ export class VoucherCheckRecord {
      * Creates a new VoucherCheckRecord instance from a string or object.
      */
     static createFrom($$source: any = {}): VoucherCheckRecord {
-        const $$createField7_0 = $$createType6;
+        const $$createField7_0 = $$createType60;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("report" in $$parsedSource) {
             $$parsedSource["report"] = $$createField7_0($$parsedSource["report"]);
@@ -560,7 +3818,7 @@ export class VoucherDetail {
      * Creates a new VoucherDetail instance from a string or object.
      */
     static createFrom($$source: any = {}): VoucherDetail {
-        const $$createField3_0 = $$createType8;
+        const $$createField3_0 = $$createType62;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("lines" in $$parsedSource) {
             $$parsedSource["lines"] = $$createField3_0($$parsedSource["lines"]);
@@ -768,8 +4026,8 @@ export class VoucherSearchResult {
      * Creates a new VoucherSearchResult instance from a string or object.
      */
     static createFrom($$source: any = {}): VoucherSearchResult {
-        const $$createField0_0 = $$createType10;
-        const $$createField2_0 = $$createType12;
+        const $$createField0_0 = $$createType64;
+        const $$createField2_0 = $$createType66;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("rows" in $$parsedSource) {
             $$parsedSource["rows"] = $$createField0_0($$parsedSource["rows"]);
@@ -827,16 +4085,70 @@ export class VoucherSearchTotal {
 }
 
 // Private type creation functions
-const $$createType0 = BalanceVoucherLine.createFrom;
+const $$createType0 = AgingLine.createFrom;
 const $$createType1 = $Create.Array($$createType0);
-const $$createType2 = Issue.createFrom;
+const $$createType2 = AgingBucketTotal.createFrom;
 const $$createType3 = $Create.Array($$createType2);
-const $$createType4 = VoucherCheckRecord.createFrom;
+const $$createType4 = BalanceVoucherLine.createFrom;
 const $$createType5 = $Create.Array($$createType4);
-const $$createType6 = Report.createFrom;
-const $$createType7 = VoucherLine.createFrom;
-const $$createType8 = $Create.Array($$createType7);
-const $$createType9 = VoucherMatch.createFrom;
-const $$createType10 = $Create.Array($$createType9);
-const $$createType11 = VoucherSearchTotal.createFrom;
-const $$createType12 = $Create.Array($$createType11);
+const $$createType6 = CarryoverLine.createFrom;
+const $$createType7 = $Create.Array($$createType6);
+const $$createType8 = CarryoverTotal.createFrom;
+const $$createType9 = $Create.Array($$createType8);
+const $$createType10 = ConfirmationAlternativeSource.createFrom;
+const $$createType11 = $Create.Array($$createType10);
+const $$createType12 = ConfirmationAlternativeTask.createFrom;
+const $$createType13 = $Create.Array($$createType12);
+const $$createType14 = ConfirmationCoverageLine.createFrom;
+const $$createType15 = $Create.Array($$createType14);
+const $$createType16 = ConfirmationDifference.createFrom;
+const $$createType17 = ConfirmationAdjustment.createFrom;
+const $$createType18 = $Create.Array($$createType17);
+const $$createType19 = $Create.Array($$createType16);
+const $$createType20 = ConfirmationLetterSnapshot.createFrom;
+const $$createType21 = ConfirmationLetter.createFrom;
+const $$createType22 = $Create.Array($$createType21);
+const $$createType23 = ConfirmationLetterField.createFrom;
+const $$createType24 = $Create.Array($$createType23);
+const $$createType25 = ConfirmationCandidate.createFrom;
+const $$createType26 = $Create.Array($$createType25);
+const $$createType27 = ConfirmationTrackingRow.createFrom;
+const $$createType28 = $Create.Array($$createType27);
+const $$createType29 = ConfirmationVerificationInput.createFrom;
+const $$createType30 = $Create.Array($Create.Any);
+const $$createType31 = ConfirmationVerification.createFrom;
+const $$createType32 = $Create.Array($$createType31);
+const $$createType33 = CounterpartyAccount.createFrom;
+const $$createType34 = $Create.Array($$createType33);
+const $$createType35 = CounterpartyLine.createFrom;
+const $$createType36 = $Create.Array($$createType35);
+const $$createType37 = CounterpartySummary.createFrom;
+const $$createType38 = $Create.Array($$createType37);
+const $$createType39 = LargeVoucherSample.createFrom;
+const $$createType40 = $Create.Array($$createType39);
+const $$createType41 = LargeSampleCoverage.createFrom;
+const $$createType42 = $Create.Array($$createType41);
+const $$createType43 = LargeSampleCriteria.createFrom;
+const $$createType44 = LargeSampleHit.createFrom;
+const $$createType45 = $Create.Array($$createType44);
+const $$createType46 = SampleInspection.createFrom;
+const $$createType47 = $Create.Nullable($$createType46);
+const $$createType48 = RandomSampleCriteria.createFrom;
+const $$createType49 = Issue.createFrom;
+const $$createType50 = $Create.Array($$createType49);
+const $$createType51 = $Create.Array($Create.Any);
+const $$createType52 = SampleEvidence.createFrom;
+const $$createType53 = $Create.Array($$createType52);
+const $$createType54 = SettlementAllocation.createFrom;
+const $$createType55 = $Create.Array($$createType54);
+const $$createType56 = SettlementItem.createFrom;
+const $$createType57 = $Create.Array($$createType56);
+const $$createType58 = VoucherCheckRecord.createFrom;
+const $$createType59 = $Create.Array($$createType58);
+const $$createType60 = Report.createFrom;
+const $$createType61 = VoucherLine.createFrom;
+const $$createType62 = $Create.Array($$createType61);
+const $$createType63 = VoucherMatch.createFrom;
+const $$createType64 = $Create.Array($$createType63);
+const $$createType65 = VoucherSearchTotal.createFrom;
+const $$createType66 = $Create.Array($$createType65);

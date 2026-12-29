@@ -135,4 +135,34 @@ func TestConsolidationScopeFourLevelsFreezeAndPreventDoubleCount(t *testing.T) {
 	}
 	_, err = store.ListScopes(ctx, other.ID, a)
 	checkMessage(err, "当前项目")
+	checkMessage(store.DeleteScope(ctx, other.ID, a, aGap), "找不到")
+	checkMessage(store.DeleteScope(ctx, project.ID, b, aGap), "找不到")
+	checkMessage(store.DeleteScope(ctx, project.ID, b, bReady), "「甲」")
+	checkMessage(store.DeleteUnit(ctx, project.ID, a), "仍有下属")
+	free := unit(project.ID, "未引用节点", 0)
+	freeDraft := save(free, 0, member(free, "standalone"))
+	checkMessage(store.DeleteUnit(ctx, project.ID, free), "引用")
+	if err := store.DeleteScope(ctx, project.ID, free, freeDraft); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.DeleteUnit(ctx, project.ID, free); err != nil {
+		t.Fatalf("draft removal did not release the node and member references: %v", err)
+	}
+	if err := store.DeleteScope(ctx, project.ID, a, aGap); err != nil {
+		t.Fatal(err)
+	}
+	versions, err = store.ListScopes(ctx, project.ID, a)
+	if err != nil || len(versions) != 1 || versions[0].ID != aReady || versions[0].Members[1].LinkedVersion != bReady {
+		t.Fatalf("draft removal changed confirmed inputs: %+v, %v", versions, err)
+	}
+	if err := store.DeleteScope(ctx, project.ID, a, aReady); err != nil {
+		t.Fatalf("unreferenced confirmed scope could not be deleted: %v", err)
+	}
+	if err := store.DeleteScope(ctx, project.ID, b, bReady); err != nil {
+		t.Fatalf("deleting parent range did not release the child range: %v", err)
+	}
+	versions, err = store.ListScopes(ctx, project.ID, b)
+	if err != nil || len(versions) != 3 || versions[0].ID != bNew || len(versions[0].Members) != 2 {
+		t.Fatalf("deleting confirmed range changed another version: %+v, %v", versions, err)
+	}
 }

@@ -259,6 +259,9 @@ h1, h2, h3, p { margin: 0; }
 .nav-item:hover > svg { color: var(--text-secondary); }
 .nav-item.selected { background: var(--active-bg); color: var(--text); font-weight: 600; }
 .nav-item.selected > svg { color: var(--text); }
+.ledger-nav-parent .ledger-nav-chevron { margin-inline-start: auto; flex: none; }
+.ledger-subnav { display: grid; gap: 2px; margin: 0 0 4px 15px; padding-inline-start: 8px; border-inline-start: 1px solid var(--line); }
+.ledger-subnav .nav-item { min-height: 29px; font-size: 12px; }
 
 .rail-footer { margin-top: auto; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
 .rail-status-pill {
@@ -318,6 +321,7 @@ h1, h2, h3, p { margin: 0; }
 .crumb-root { font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
 .crumb-sep { color: var(--subtle); flex: none; }
 .crumb-current { color: var(--text); }
+.crumb-root > svg, .crumb-current > svg { flex: none; }
 .page-title {
   min-width: 0;
   font-size: 13px;

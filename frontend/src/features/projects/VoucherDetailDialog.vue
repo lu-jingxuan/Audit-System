@@ -69,7 +69,7 @@ defineExpose({ open })
             <div><dt>分录数</dt><dd>{{ detail.lines.length }}</dd></div>
             <div><dt>借方合计</dt><dd>{{ detail.debitTotal }}</dd></div>
             <div><dt>贷方合计</dt><dd>{{ detail.creditTotal }}</dd></div>
-            <div><dt>来源文件</dt><dd>{{ context?.fileName }}</dd></div>
+            <div class="voucher-source"><dt>来源文件</dt><dd>{{ context?.fileName || '—' }}</dd></div>
           </dl>
           <div class="table-scroll">
             <table>
@@ -86,13 +86,33 @@ defineExpose({ open })
 </template>
 <style scoped>
 .voucher-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.voucher-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; }
-.voucher-meta dd { margin: 3px 0 0; font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
+.voucher-meta {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) repeat(2, minmax(0, 1fr)) minmax(0, 2fr);
+  gap: 12px 16px;
+  margin: 0;
+  padding: 12px 18px;
+}
+.voucher-meta > div { min-width: 0; }
+.voucher-meta dt { color: var(--muted); font-size: 11.5px; font-weight: 500; }
+.voucher-meta dd {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.voucher-meta .voucher-source dd { color: var(--text-secondary); font-size: 12px; font-weight: 500; }
+@media (max-width: 560px) {
+  .voucher-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .voucher-source { grid-column: 1 / -1; }
+}
 .voucher-summary { white-space: normal; min-width: 80px; }
 .voucher-detail-dialog { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 45px); padding: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); box-shadow: 0 10px 32px #18263735; }
 .voucher-detail-dialog::backdrop { background: #18263755; }
-.voucher-detail-header { padding: 12px 15px; border-bottom: 1px solid var(--line); }
+.voucher-detail-header { padding: 12px 18px; border-bottom: 1px solid var(--line); }
 .voucher-detail-header p { margin-top: 3px; color: var(--muted); font-size: 12px; }
-.voucher-detail-anchor { background: var(--accent-soft); }
-.voucher-note { padding: 11px 15px; color: var(--muted); font-size: 12px; }
+.voucher-detail-anchor { background: var(--accent-soft); }
+.voucher-note { padding: 11px 18px; color: var(--muted); font-size: 12px; }
 </style>

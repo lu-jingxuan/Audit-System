@@ -8,6 +8,7 @@ const props = defineProps<{
   options: readonly { value: T; label: string }[]
   disabled?: boolean
   fullWidth?: boolean
+  menuTarget?: HTMLElement
 }>()
 const value = defineModel<T>({ required: true })
 const trigger = ref<HTMLButtonElement>()
@@ -146,7 +147,7 @@ onBeforeUnmount(close)
     <span>{{ selectedLabel }}</span>
     <ChevronDown :size="14" />
   </button>
-  <Teleport to="body">
+  <Teleport :to="menuTarget ?? 'body'">
     <div
       v-if="open"
       :id="listId"

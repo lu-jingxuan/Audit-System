@@ -41,6 +41,42 @@ func Open(ctx context.Context, db *sql.DB) (*Store, error) {
 	if _, err := db.ExecContext(ctx, balanceSchema); err != nil {
 		return nil, fmt.Errorf("prepare balance batches: %w", err)
 	}
+	if _, err := db.ExecContext(ctx, counterpartySchema); err != nil {
+		return nil, fmt.Errorf("prepare counterparty details: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, openingCarryoverSchema); err != nil {
+		return nil, fmt.Errorf("prepare opening carryover register: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, settlementSchema); err != nil {
+		return nil, fmt.Errorf("prepare settlement register: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, confirmationSchema); err != nil {
+		return nil, fmt.Errorf("prepare confirmation selections: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, confirmationVerificationSchema); err != nil {
+		return nil, fmt.Errorf("prepare confirmation verification: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, confirmationLettersSchema); err != nil {
+		return nil, fmt.Errorf("prepare confirmation letter drafts: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, confirmationTrackingSchema); err != nil {
+		return nil, fmt.Errorf("prepare confirmation tracking: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, confirmationDifferenceSchema); err != nil {
+		return nil, fmt.Errorf("prepare confirmation difference adjustments: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, confirmationAlternativeSchema); err != nil {
+		return nil, fmt.Errorf("prepare confirmation alternative tasks: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, agingSchema); err != nil {
+		return nil, fmt.Errorf("prepare aging reports: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, samplingSchema); err != nil {
+		return nil, fmt.Errorf("prepare large voucher samples: %w", err)
+	}
+	if _, err := db.ExecContext(ctx, randomSampleSchema); err != nil {
+		return nil, fmt.Errorf("prepare random samples: %w", err)
+	}
 	return &Store{db: db}, nil
 }
 

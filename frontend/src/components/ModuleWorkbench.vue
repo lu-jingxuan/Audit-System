@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { BuildingOffice, CircleCheck, ListCheck, Search, Close } from '../icons/keyline'
+import WorkbenchTabs from './WorkbenchTabs.vue'
 import WorkbenchToolbar from './WorkbenchToolbar.vue'
 import AppSelect from './AppSelect.vue'
 import type { WorkbenchModule } from './workbenchSamples'
 
-const { module } = defineProps<{ module: WorkbenchModule }>()
+const { module, hideToolbar } = defineProps<{ module: WorkbenchModule; hideToolbar?: boolean }>()
 const period = defineModel<string>('period', { required: true })
 const activeIndex = ref(0)
 const query = ref('')
@@ -40,12 +41,12 @@ function statusTone(value: string) {
 <template>
   <div class="org-page">
     <section class="org-workbench" :aria-label="module.label + '工作区'">
-      <WorkbenchToolbar v-model="period">
-        <nav class="org-tabs" :aria-label="module.label + '功能'">
+      <WorkbenchToolbar v-if="!hideToolbar" v-model="period">
+        <WorkbenchTabs :active="activeIndex" :aria-label="module.label + '功能'">
           <button v-for="(item, index) in module.views" :key="item.label" class="org-tab" :aria-pressed="activeIndex === index" @click="switchView(index)">
             <component :is="item.icon" :size="15" />{{ item.label }}
           </button>
-        </nav>
+        </WorkbenchTabs>
       </WorkbenchToolbar>
       <div class="org-layout">
         <section class="org-list" :aria-label="activeView.label">

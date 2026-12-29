@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import AppSelect from '../../components/AppSelect.vue'
 import VoucherDetailDialog from './VoucherDetailDialog.vue'
 import type { Unit } from '../../../bindings/audit-system/backend/internal/organization/models'
 import type { VoucherFilter, VoucherMatch, VoucherSearchResult } from '../../../bindings/audit-system/backend/internal/dataimport/models'
 
-const props = defineProps<{ projectId: number }>()
+const props = defineProps<{ projectId: number; voucherRevision?: number }>()
 function emptyFilter(): VoucherFilter {
   return { unitId: 0, ledgerCode: '', startDate: '', endDate: '', accountCode: '', voucherNo: '', summary: '', amountFrom: '', amountTo: '' }
 }
@@ -34,15 +34,25 @@ async function loadUnits() {
   }
 }
 
+watch(() => props.voucherRevision, () => {
+  result.value = undefined
+  offset.value = 0
+  errorMessage.value = ''
+})
+
 async function run(start: number) {
   if (searching.value || !applied.value) return
+  const revision = props.voucherRevision
   searching.value = true
   errorMessage.value = ''
   try {
     const { SearchVouchers } = await import('../../../bindings/audit-system/backend/app/workbench')
-    result.value = await SearchVouchers(props.projectId, applied.value, start)
+    const next = await SearchVouchers(props.projectId, applied.value, start)
+    if (revision !== props.voucherRevision) return
+    result.value = next
     offset.value = start
   } catch (error) {
+    if (revision !== props.voucherRevision) return
     const message = error instanceof Error ? error.message : String(error)
     errorMessage.value = /[\u4e00-\u9fff]/.test(message) ? message : '凭证查询失败，请重试。'
   } finally {
@@ -109,7 +119,7 @@ onMounted(loadUnits)
             <tbody>
               <tr v-for="row in result.rows" :key="row.batchId + '-' + row.fileLine">
                 <td>{{ row.unitName }}</td><td>{{ row.ledgerCode }}</td><td>{{ row.voucherDate }}</td>
-                <td><button type="button" :aria-label="'查看整张凭证 ' + row.voucherNo + ' · ' + row.unitName + ' · 行 ' + row.fileLine" class="voucher-search-link" @click="openVoucher(row, $event)">{{ row.voucherNo }}</button></td>
+                <td><button type="button" :disabled="searching" :aria-label="'查看整张凭证 ' + row.voucherNo + ' · ' + row.unitName + ' · 行 ' + row.fileLine" class="voucher-search-link" @click="openVoucher(row, $event)">{{ row.voucherNo }}</button></td>
                 <td>{{ row.accountCode }}</td><td class="voucher-search-text">{{ row.summary || '—' }}</td><td>{{ row.debit }}</td><td>{{ row.credit }}</td>
               </tr>
             </tbody>

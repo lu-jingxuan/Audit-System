@@ -138,6 +138,7 @@
 .org-list-footer { padding: 10px 18px; color: var(--muted); border-top: 1px solid var(--line-soft); font-size: 12px; }
 
 .org-details { padding: 16px 18px; }
+.org-record-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 .org-details-header { display: flex; align-items: center; gap: 11px; }
 .org-details-header h3 { margin-top: 2px; font-size: 14px; color: var(--text); }
 .org-detail-caption { color: var(--muted); font-size: 11px; }

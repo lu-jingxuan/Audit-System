@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import DeleteRecordButton from '../../components/DeleteRecordButton.vue'
 import AppSelect from '../../components/AppSelect.vue'
 import { GitBranch } from '../../icons/keyline'
 import type { EquityInput, EquityRegister, EquityRelationship, Unit } from '../../../bindings/audit-system/backend/internal/organization/models'
@@ -100,6 +101,15 @@ async function save() {
   }
 }
 
+async function deleteRelationship(id: number) {
+  notice.value = ''
+  const { DeleteEquityRelationship } = await import('../../../bindings/audit-system/backend/app/workbench')
+  await DeleteEquityRelationship(props.projectId, id)
+  selectedId.value = undefined
+  await load()
+  notice.value = loadError.value ? '股权关系已删除，请重新加载查看。' : '股权关系已删除。'
+}
+
 onMounted(load)
 </script>
 
@@ -176,7 +186,10 @@ onMounted(load)
           <div><dt>控制判断</dt><dd>{{ selected.controlDecision }}</dd></div>
           <div><dt>控制依据</dt><dd>{{ selected.controlBasis || '待补充' }}</dd></div>
         </dl>
-        <button type="button" class="button equity-edit-button" :disabled="loading || saving" @click="edit(selected)">编辑股权关系</button>
+        <div class="org-record-actions">
+          <button type="button" class="button" :disabled="loading || saving" @click="edit(selected)">编辑股权关系</button>
+          <DeleteRecordButton label="删除股权关系" :record-id="selected.id" :record-name="selected.holderName + ' → ' + selected.investeeName + ' · ' + selected.effectiveFrom" :remove="deleteRelationship" :disabled="loading || saving" />
+        </div>
       </template>
       <p v-else class="org-empty">选择一条股权关系查看详情。</p>
     </aside>
@@ -186,7 +199,7 @@ onMounted(load)
 <style scoped>
 .equity-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .equity-state { padding: 10px 18px; color: var(--muted); font-size: 12px; }
-.equity-state .button, .equity-edit-button { margin-top: 8px; }
+.equity-state .button { margin-top: 8px; }
 .equity-cycles { margin: 0 14px 10px; padding: 8px 10px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; color: #88420d; font-size: 12px; overflow-wrap: anywhere; }
 .equity-cycles ul { margin: 4px 0 0; padding-inline-start: 17px; }
 .equity-editor { display: grid; gap: 9px; margin-top: 10px; }

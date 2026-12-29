@@ -138,4 +138,23 @@ func TestEquityRegisterPeriodsAndConcurrentCyclePaths(t *testing.T) {
 	if err != nil || len(isolated.Relationships) != 0 {
 		t.Fatalf("unexpected cross-project equity records: %+v, %v", isolated, err)
 	}
+	if err := store.DeleteEquity(ctx, other.ID, abID); err == nil {
+		t.Fatal("another project removed an equity relationship")
+	}
+	if err := store.DeleteUnit(ctx, other.ID, a); err == nil {
+		t.Fatal("another project removed a unit")
+	}
+	if err := store.DeleteUnit(ctx, project.ID, a); err == nil || !strings.Contains(err.Error(), "股权关系") {
+		t.Fatalf("referenced unit was not protected: %v", err)
+	}
+	if err := store.DeleteEquity(ctx, project.ID, abID); err != nil {
+		t.Fatal(err)
+	}
+	after, err := store.ListEquity(ctx, project.ID, 2025)
+	if err != nil || len(after.Relationships) != 4 {
+		t.Fatalf("unexpected equity register after delete: %+v, %v", after, err)
+	}
+	if slices.ContainsFunc(after.Relationships, func(item organization.EquityRelationship) bool { return item.ID == abID }) {
+		t.Fatal("deleted equity record is still listed")
+	}
 }

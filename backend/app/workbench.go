@@ -174,3 +174,256 @@ func (w *Workbench) LinkBalanceVouchers(ctx context.Context, projectID, batchID 
 func (w *Workbench) SearchVouchers(ctx context.Context, projectID int64, filter dataimport.VoucherFilter, offset int) (dataimport.VoucherSearchResult, error) {
 	return w.csvChecks.SearchVouchers(ctx, projectID, filter, offset)
 }
+
+func (w *Workbench) PreviewLargeSamples(ctx context.Context, projectID int64, criteria dataimport.LargeSampleCriteria, offset int) (dataimport.LargeSamplePage, error) {
+	return w.csvChecks.PreviewLargeSamples(ctx, projectID, criteria, offset)
+}
+
+func (w *Workbench) SaveLargeSamples(ctx context.Context, projectID int64, criteria dataimport.LargeSampleCriteria, snapshot string) (int64, error) {
+	return w.csvChecks.SaveLargeSamples(ctx, projectID, criteria, snapshot)
+}
+
+func (w *Workbench) ListLargeSampleRuns(ctx context.Context, projectID int64) ([]dataimport.LargeSampleRun, error) {
+	return w.csvChecks.ListLargeSampleRuns(ctx, projectID)
+}
+
+func (w *Workbench) ListLargeSamples(ctx context.Context, projectID, runID int64, offset int) (dataimport.LargeSamplePage, error) {
+	return w.csvChecks.ListLargeSamples(ctx, projectID, runID, offset)
+}
+
+func (w *Workbench) SaveLargeSampleNote(ctx context.Context, projectID, runID, sampleID int64, previous, note string) (string, error) {
+	return w.csvChecks.SaveLargeSampleNote(ctx, projectID, runID, sampleID, previous, note)
+}
+
+func (w *Workbench) PreviewRandomSamples(ctx context.Context, projectID int64, criteria dataimport.RandomSampleCriteria, offset int) (dataimport.RandomSamplePreview, error) {
+	return w.csvChecks.PreviewRandomSamples(ctx, projectID, criteria, offset)
+}
+func (w *Workbench) SaveRandomSamples(ctx context.Context, projectID int64, criteria dataimport.RandomSampleCriteria, snapshot string) (int64, error) {
+	return w.csvChecks.SaveRandomSamples(ctx, projectID, criteria, snapshot)
+}
+func (w *Workbench) ListRandomSampleRuns(ctx context.Context, projectID int64) ([]dataimport.RandomSampleRun, error) {
+	return w.csvChecks.ListRandomSampleRuns(ctx, projectID)
+}
+func (w *Workbench) VerifyRandomSampleRun(ctx context.Context, projectID, runID int64) (bool, error) {
+	return w.csvChecks.VerifyRandomSampleRun(ctx, projectID, runID)
+}
+
+func (w *Workbench) SaveSampleInspection(ctx context.Context, projectID, runID, sampleID int64, inspection dataimport.SampleInspection) (dataimport.SampleInspection, error) {
+	return w.csvChecks.SaveSampleInspection(ctx, projectID, runID, sampleID, inspection)
+}
+
+func (w *Workbench) DeleteSampleRun(ctx context.Context, projectID, runID int64) error {
+	return w.csvChecks.DeleteSampleRun(ctx, projectID, runID)
+}
+
+func (w *Workbench) DeleteOrganizationUnit(ctx context.Context, projectID, unitID int64) error {
+	return w.organization.DeleteUnit(ctx, projectID, unitID)
+}
+
+func (w *Workbench) DeleteEquityRelationship(ctx context.Context, projectID, relationshipID int64) error {
+	return w.organization.DeleteEquity(ctx, projectID, relationshipID)
+}
+
+func (w *Workbench) DeleteConsolidationScope(ctx context.Context, projectID, nodeID, versionID int64) error {
+	return w.organization.DeleteScope(ctx, projectID, nodeID, versionID)
+}
+
+func (w *Workbench) DeleteLedgerMapping(ctx context.Context, projectID, mappingID int64) error {
+	return w.csvChecks.DeleteUnusedLedgerMapping(ctx, projectID, mappingID)
+}
+
+func (w *Workbench) DeleteVoucherBatch(ctx context.Context, projectID, batchID int64) error {
+	return w.csvChecks.DeleteVoucherBatch(ctx, projectID, batchID)
+}
+
+func (w *Workbench) CheckCounterpartyFile(ctx context.Context, projectID, mappingID int64, extension, encoded string) (dataimport.BalanceReview, error) {
+	return w.csvChecks.CheckCounterpartyFile(ctx, projectID, mappingID, extension, encoded)
+}
+
+func (w *Workbench) ConfirmCounterpartyFile(ctx context.Context, projectID, mappingID int64, name, extension, encoded, reviewKey string) (int64, error) {
+	return w.csvChecks.ConfirmCounterpartyFile(ctx, projectID, mappingID, name, extension, encoded, reviewKey)
+}
+
+func (w *Workbench) ListCounterpartyBatches(ctx context.Context, projectID int64) ([]dataimport.CounterpartyBatch, error) {
+	return w.csvChecks.ListCounterpartyBatches(ctx, projectID)
+}
+
+func (w *Workbench) ListCounterpartySummary(ctx context.Context, projectID, batchID int64, kind, flag string, offset int) (dataimport.CounterpartyPage, error) {
+	return w.csvChecks.ListCounterpartySummary(ctx, projectID, batchID, kind, flag, offset)
+}
+
+func (w *Workbench) ListCounterpartySource(ctx context.Context, projectID, batchID int64, groupID, offset int) (dataimport.CounterpartyLinePage, error) {
+	return w.csvChecks.ListCounterpartySource(ctx, projectID, batchID, groupID, offset)
+}
+
+func (w *Workbench) CheckSettlementFile(ctx context.Context, projectID, mappingID int64, extension, encoded string) (dataimport.SettlementReview, error) {
+	return w.csvChecks.CheckSettlementFile(ctx, projectID, mappingID, extension, encoded)
+}
+
+func (w *Workbench) ConfirmSettlementFile(ctx context.Context, projectID, mappingID int64, name, extension, encoded, reviewKey string) (int64, error) {
+	return w.csvChecks.ConfirmSettlementFile(ctx, projectID, mappingID, name, extension, encoded, reviewKey)
+}
+
+func (w *Workbench) ListSettlementScopes(ctx context.Context, projectID int64) ([]dataimport.SettlementScope, error) {
+	return w.csvChecks.ListSettlementScopes(ctx, projectID)
+}
+
+func (w *Workbench) ListSettlementItems(ctx context.Context, projectID, scopeID int64, recordType string, paymentID int64, offset int) (dataimport.SettlementPage, error) {
+	return w.csvChecks.ListSettlementItems(ctx, projectID, scopeID, recordType, paymentID, offset)
+}
+
+func (w *Workbench) AllocateSettlement(ctx context.Context, projectID, paymentID int64, entries []dataimport.SettlementInput, note string) error {
+	return w.csvChecks.AllocateSettlement(ctx, projectID, paymentID, entries, note)
+}
+
+func (w *Workbench) ListSettlementHistory(ctx context.Context, projectID, paymentID int64, offset int) (dataimport.SettlementHistory, error) {
+	return w.csvChecks.ListSettlementHistory(ctx, projectID, paymentID, offset)
+}
+
+func (w *Workbench) ReverseSettlement(ctx context.Context, projectID, allocationID int64, reason string) error {
+	return w.csvChecks.ReverseSettlement(ctx, projectID, allocationID, reason)
+}
+
+func (w *Workbench) CheckOpeningCarryover(ctx context.Context, projectID, mappingID int64, extension, encoded string, fifo bool, assumption string) (dataimport.CarryoverReview, error) {
+	return w.csvChecks.CheckOpeningCarryover(ctx, projectID, mappingID, extension, encoded, fifo, assumption)
+}
+
+func (w *Workbench) ConfirmOpeningCarryover(ctx context.Context, projectID, mappingID int64, name, extension, encoded, reviewKey string, fifo bool, assumption string) (int64, error) {
+	return w.csvChecks.ConfirmOpeningCarryover(ctx, projectID, mappingID, name, extension, encoded, reviewKey, fifo, assumption)
+}
+
+func (w *Workbench) ListOpeningCarryovers(ctx context.Context, projectID int64) ([]dataimport.CarryoverRun, error) {
+	return w.csvChecks.ListOpeningCarryovers(ctx, projectID)
+}
+
+func (w *Workbench) ListCarryoverTotals(ctx context.Context, projectID, id int64, onlyDifferences bool, offset int) (dataimport.CarryoverTotalsPage, error) {
+	return w.csvChecks.ListCarryoverTotals(ctx, projectID, id, onlyDifferences, offset)
+}
+
+func (w *Workbench) ListCarryoverLines(ctx context.Context, projectID, id int64, category string, offset int) (dataimport.CarryoverLinesPage, error) {
+	return w.csvChecks.ListCarryoverLines(ctx, projectID, id, category, offset)
+}
+
+func (w *Workbench) CreateAgingRun(ctx context.Context, projectID int64, request dataimport.AgingRequest) (int64, error) {
+	return w.csvChecks.CreateAgingRun(ctx, projectID, request)
+}
+
+func (w *Workbench) ListAgingRuns(ctx context.Context, projectID int64) ([]dataimport.AgingRun, error) {
+	return w.csvChecks.ListAgingRuns(ctx, projectID)
+}
+
+func (w *Workbench) ReadAgingTotals(ctx context.Context, projectID, id int64) ([]dataimport.AgingTotals, error) {
+	return w.csvChecks.ReadAgingTotals(ctx, projectID, id)
+}
+
+func (w *Workbench) ListAgingLines(ctx context.Context, projectID, id int64, groupID int, bucket string, offset int) (dataimport.AgingLinePage, error) {
+	return w.csvChecks.ListAgingLines(ctx, projectID, id, groupID, bucket, offset)
+}
+
+func (w *Workbench) CreateConfirmationBatch(ctx context.Context, projectID int64, name, cutoff string, counterpartyIDs, agingIDs []int64) (int64, error) {
+	return w.csvChecks.CreateConfirmationBatch(ctx, projectID, name, cutoff, counterpartyIDs, agingIDs)
+}
+
+func (w *Workbench) ListConfirmationBatches(ctx context.Context, projectID int64) ([]dataimport.ConfirmationBatch, error) {
+	return w.csvChecks.ListConfirmationBatches(ctx, projectID)
+}
+
+func (w *Workbench) AddConfirmationCandidate(ctx context.Context, projectID, batchID int64, input dataimport.ConfirmationManual) error {
+	return w.csvChecks.AddConfirmationCandidate(ctx, projectID, batchID, input)
+}
+
+func (w *Workbench) SetConfirmationDecision(ctx context.Context, projectID, batchID int64, ids []int64, allPending bool, decision, risk, reason string) error {
+	return w.csvChecks.SetConfirmationDecision(ctx, projectID, batchID, ids, allPending, decision, risk, reason)
+}
+
+func (w *Workbench) LockConfirmationBatch(ctx context.Context, projectID, batchID int64) error {
+	return w.csvChecks.LockConfirmationBatch(ctx, projectID, batchID)
+}
+
+func (w *Workbench) ListConfirmationCandidates(ctx context.Context, projectID, batchID int64, filter dataimport.ConfirmationFilter, offset int) (dataimport.ConfirmationPage, error) {
+	return w.csvChecks.ListConfirmationCandidates(ctx, projectID, batchID, filter, offset)
+}
+
+func (w *Workbench) ReadConfirmationCoverage(ctx context.Context, projectID, batchID int64) (dataimport.ConfirmationCoverage, error) {
+	return w.csvChecks.ReadConfirmationCoverage(ctx, projectID, batchID)
+}
+
+func (w *Workbench) ListConfirmationVerification(ctx context.Context, projectID, batchID int64, query, status string, offset int) (dataimport.ConfirmationVerificationPage, error) {
+	return w.csvChecks.ListConfirmationVerification(ctx, projectID, batchID, query, status, offset)
+}
+
+func (w *Workbench) SaveConfirmationVerification(ctx context.Context, projectID, batchID, candidateID int64, expected string, fields dataimport.ConfirmationVerificationInput, approve bool) error {
+	return w.csvChecks.SaveConfirmationVerification(ctx, projectID, batchID, candidateID, expected, fields, approve)
+}
+
+func (w *Workbench) CreateConfirmationLetters(ctx context.Context, projectID, batchID int64, candidateIDs []int64, template string) ([]int64, error) {
+	return w.csvChecks.CreateConfirmationLetters(ctx, projectID, batchID, candidateIDs, template)
+}
+
+func (w *Workbench) ReissueConfirmationLetter(ctx context.Context, projectID, letterID int64, requestKey string) (int64, error) {
+	return w.csvChecks.ReissueConfirmationLetter(ctx, projectID, letterID, requestKey)
+}
+
+func (w *Workbench) GetConfirmationLetter(ctx context.Context, projectID, id int64) (dataimport.ConfirmationLetter, error) {
+	return w.csvChecks.GetConfirmationLetter(ctx, projectID, id)
+}
+
+func (w *Workbench) ListConfirmationLetters(ctx context.Context, projectID, batchID int64, offset int) (dataimport.ConfirmationLetterPage, error) {
+	return w.csvChecks.ListConfirmationLetters(ctx, projectID, batchID, offset)
+}
+
+func (w *Workbench) ListConfirmationTracking(ctx context.Context, projectID, batchID, unitID int64, asOf string, dueOnly bool, offset int) (dataimport.ConfirmationTrackingPage, error) {
+	return w.csvChecks.ListConfirmationTracking(ctx, projectID, batchID, unitID, asOf, dueOnly, offset)
+}
+
+func (w *Workbench) ListConfirmationTrackingEvents(ctx context.Context, projectID, letterID int64) ([]dataimport.ConfirmationTrackingEvent, error) {
+	return w.csvChecks.ListConfirmationTrackingEvents(ctx, projectID, letterID)
+}
+
+func (w *Workbench) AddConfirmationTrackingEvent(ctx context.Context, projectID, letterID int64, input dataimport.ConfirmationTrackingInput) error {
+	return w.csvChecks.AddConfirmationTrackingEvent(ctx, projectID, letterID, input)
+}
+
+func (w *Workbench) ListConfirmationDifferences(ctx context.Context, projectID, batchID int64, includeHistory bool, offset int) (dataimport.ConfirmationDifferencePage, error) {
+	return w.csvChecks.ListConfirmationDifferences(ctx, projectID, batchID, includeHistory, offset)
+}
+
+func (w *Workbench) GetConfirmationDifference(ctx context.Context, projectID, matchID int64) (dataimport.ConfirmationDifferenceDetail, error) {
+	return w.csvChecks.GetConfirmationDifference(ctx, projectID, matchID)
+}
+
+func (w *Workbench) AddConfirmationAdjustment(ctx context.Context, projectID, matchID int64, input dataimport.ConfirmationAdjustmentInput) error {
+	return w.csvChecks.AddConfirmationAdjustment(ctx, projectID, matchID, input)
+}
+
+func (w *Workbench) VoidConfirmationAdjustment(ctx context.Context, projectID, matchID, adjustmentID int64, actor, reason string) error {
+	return w.csvChecks.VoidConfirmationAdjustment(ctx, projectID, matchID, adjustmentID, actor, reason)
+}
+
+func (w *Workbench) DeleteConfirmationBatch(ctx context.Context, projectID, batchID int64) error {
+	return w.csvChecks.DeleteConfirmationBatch(ctx, projectID, batchID)
+}
+
+func (w *Workbench) ListConfirmationAlternativeSources(ctx context.Context, projectID, batchID int64, offset int) (dataimport.ConfirmationAlternativeSourcePage, error) {
+	return w.csvChecks.ListConfirmationAlternativeSources(ctx, projectID, batchID, offset)
+}
+
+func (w *Workbench) ListConfirmationAlternativeTasks(ctx context.Context, projectID, batchID int64, offset int) (dataimport.ConfirmationAlternativeTaskPage, error) {
+	return w.csvChecks.ListConfirmationAlternativeTasks(ctx, projectID, batchID, offset)
+}
+
+func (w *Workbench) CreateConfirmationAlternative(ctx context.Context, projectID, batchID int64, input dataimport.ConfirmationAlternativeInput) (int64, error) {
+	return w.csvChecks.CreateConfirmationAlternative(ctx, projectID, batchID, input)
+}
+
+func (w *Workbench) UpdateConfirmationAlternative(ctx context.Context, projectID, id int64, expected string, plan dataimport.ConfirmationAlternativePlan) error {
+	return w.csvChecks.UpdateConfirmationAlternative(ctx, projectID, id, expected, plan)
+}
+
+func (w *Workbench) ListConfirmationAlternativeReviews(ctx context.Context, projectID, id int64) ([]dataimport.ConfirmationAlternativeReview, error) {
+	return w.csvChecks.ListConfirmationAlternativeReviews(ctx, projectID, id)
+}
+
+func (w *Workbench) AddConfirmationAlternativeReview(ctx context.Context, projectID, id int64, expected, reviewer, conclusion, evidence string) error {
+	return w.csvChecks.AddConfirmationAlternativeReview(ctx, projectID, id, expected, reviewer, conclusion, evidence)
+}

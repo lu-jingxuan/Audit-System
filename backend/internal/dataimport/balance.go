@@ -83,23 +83,29 @@ type BalanceReview struct {
 }
 
 func parseBalanceFile(ctx context.Context, extension string, data []byte) ([]BalanceRow, error) {
+	return readAccountingFile(ctx, extension, data, "余额", validateBalanceRows)
+}
+
+func readAccountingFile[T any](ctx context.Context, extension string, data []byte, label string,
+	validate func(context.Context, []string, func() ([]string, int, error)) ([]T, error),
+) ([]T, error) {
 	if len(data) == 0 || len(data) > MaxCSVSize {
-		return nil, errors.New("请选择非空且不超过 10 MB 的余额文件。")
+		return nil, errors.New("请选择非空且不超过 10 MB 的" + label + "文件。")
 	}
 
 	switch strings.ToLower(extension) {
 	case ".csv":
 		data = bytes.TrimPrefix(data, []byte{0xef, 0xbb, 0xbf})
 		if !utf8.Valid(data) {
-			return nil, errors.New("请将余额文件另存为 CSV UTF-8。")
+			return nil, errors.New("请将" + label + "文件另存为 CSV UTF-8。")
 		}
 		reader := csv.NewReader(bytes.NewReader(data))
 		reader.FieldsPerRecord = -1
 		header, err := reader.Read()
 		if err != nil {
-			return nil, errors.New("无法读取余额文件表头。")
+			return nil, errors.New("无法读取" + label + "文件表头。")
 		}
-		return validateBalanceRows(ctx, header, func() ([]string, int, error) {
+		return validate(ctx, header, func() ([]string, int, error) {
 			row, err := reader.Read()
 			if errors.Is(err, io.EOF) {
 				return nil, 0, err
@@ -119,7 +125,7 @@ func parseBalanceFile(ctx context.Context, extension string, data []byte) ([]Bal
 			RawCellValue: true, UnzipSizeLimit: 128 << 20, UnzipXMLSizeLimit: 8 << 20,
 		})
 		if err != nil {
-			return nil, errors.New("无法打开 XLSX 余额文件。")
+			return nil, errors.New("无法打开 XLSX " + label + "文件。")
 		}
 		defer book.Close()
 		sheet := book.GetSheetName(0)
@@ -139,7 +145,7 @@ func parseBalanceFile(ctx context.Context, extension string, data []byte) ([]Bal
 			return nil, err
 		}
 		line := 1
-		return validateBalanceRows(ctx, header, func() ([]string, int, error) {
+		return validate(ctx, header, func() ([]string, int, error) {
 			for rows.Next() {
 				line++
 				row, err := rows.Columns()
@@ -155,12 +161,12 @@ func parseBalanceFile(ctx context.Context, extension string, data []byte) ([]Bal
 				return row, line, nil
 			}
 			if err := rows.Error(); err != nil {
-				return nil, line, errors.New("XLSX 余额表读取失败。")
+				return nil, line, errors.New("XLSX " + label + "表读取失败。")
 			}
 			return nil, line, io.EOF
 		})
 	default:
-		return nil, errors.New("请选择 CSV 或 XLSX 余额文件。")
+		return nil, errors.New("请选择 CSV 或 XLSX " + label + "文件。")
 	}
 }
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import DeleteRecordButton from '../../components/DeleteRecordButton.vue'
 import AppSelect from '../../components/AppSelect.vue'
 import { Link, Search, Close } from '../../icons/keyline'
 import type { LedgerMapping, LedgerMappingInput, Unit } from '../../../bindings/audit-system/backend/internal/organization/models'
@@ -99,6 +100,15 @@ async function save() {
   }
 }
 
+async function deleteMapping(id: number) {
+  notice.value = ''
+  const { DeleteLedgerMapping } = await import('../../../bindings/audit-system/backend/app/workbench')
+  await DeleteLedgerMapping(props.projectId, id)
+  selectedId.value = undefined
+  await load()
+  notice.value = loadError.value ? '账套映射已删除，请重新加载查看。' : '账套映射已删除。'
+}
+
 onMounted(load)
 </script>
 
@@ -187,7 +197,10 @@ onMounted(load)
           <div><dt>来源角色</dt><dd>{{ selected.sourceRole }}</dd></div>
           <div v-if="!selected.primaryCovered"><dt>待确认</dt><dd>该备选期间未被主来源完整覆盖。</dd></div>
         </dl>
-        <button type="button" class="button ledger-edit-button" :disabled="saving || loading" @click="edit(selected)">编辑映射</button>
+        <div class="org-record-actions">
+          <button type="button" class="button" :disabled="saving || loading" @click="edit(selected)">编辑映射</button>
+          <DeleteRecordButton label="删除映射" :record-id="selected.id" :record-name="selected.unitName + ' · ' + selected.ledgerCode + ' · ' + selected.sourceLedger" :remove="deleteMapping" :disabled="loading || saving" />
+        </div>
       </template>
       <p v-else class="org-empty">选择一条账套映射查看详情。</p>
     </aside>
@@ -197,7 +210,6 @@ onMounted(load)
 <style scoped>
 .ledger-state { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 18px; color: var(--muted); font-size: 12px; }
 .ledger-warning { margin: 0 12px 8px; border: 1px solid #fed7aa; border-radius: 6px; background: #fff7ed; color: #88420d; }
-.ledger-edit-button { margin-top: 8px; }
 .ledger-editor { display: grid; gap: 8px; margin-top: 9px; }
 .ledger-editor label, .ledger-field { display: grid; min-width: 0; gap: 4px; color: var(--text-secondary); font-size: 12px; }
 .ledger-editor input { box-sizing: border-box; min-width: 0; width: 100%; min-height: 31px; padding: 4px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }

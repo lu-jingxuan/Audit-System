@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import AppSelect from '../../components/AppSelect.vue'
 import type { BalanceBatch, BalanceLink, BalanceRow, BalanceVoucherLine } from '../../../bindings/audit-system/backend/internal/dataimport/models'
 
-const props = defineProps<{ projectId: number; initialBatchId?: number }>()
+const props = defineProps<{ projectId: number; initialBatchId?: number; voucherRevision?: number }>()
 const emit = defineEmits<{ openVoucher: [line: BalanceVoucherLine] }>()
 const batches = ref<BalanceBatch[]>([])
 const batchId = ref(0)
@@ -58,15 +58,24 @@ async function loadRows(start: number) {
   }
 }
 
+watch(() => props.voucherRevision, () => {
+  link.value = undefined
+  linkedOffset.value = 0
+})
+
 async function loadLink(code: string, start = 0) {
   if (linking.value || loading.value) return
+  const revision = props.voucherRevision
   linking.value = true
   errorMessage.value = ''
   try {
     const { LinkBalanceVouchers } = await import('../../../bindings/audit-system/backend/app/workbench')
-    link.value = await LinkBalanceVouchers(props.projectId, batchId.value, code, start)
+    const next = await LinkBalanceVouchers(props.projectId, batchId.value, code, start)
+    if (revision !== props.voucherRevision) return
+    link.value = next
     linkedOffset.value = start
   } catch (error) {
+    if (revision !== props.voucherRevision) return
     console.error('Cannot load linked voucher lines', error)
     errorMessage.value = '关联凭证读取失败。'
   } finally {

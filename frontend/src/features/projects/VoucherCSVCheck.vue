@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import AppSelect from '../../components/AppSelect.vue'
-import { Folder } from '../../icons/keyline'
+import ImportFilePicker from '../../components/ImportFilePicker.vue'
 import type { LedgerMapping } from '../../../bindings/audit-system/backend/internal/organization/models'
 import type { Report } from '../../../bindings/audit-system/backend/internal/dataimport/models'
 
@@ -26,7 +26,6 @@ function resetImport() {
 const maxFileSize = 10 * 1024 * 1024
 const mappings = ref<LedgerMapping[]>([])
 const mappingId = ref(0)
-const fileInput = ref<HTMLInputElement>()
 const file = ref<File>()
 const result = ref<Report>()
 const loading = ref(false)
@@ -54,9 +53,8 @@ async function load() {
   }
 }
 
-function setFile(event: Event) {
-  const input = event.target as HTMLInputElement
-  file.value = input.files?.[0]
+function setFile(picked: File) {
+  file.value = picked
   resetImport()
   result.value = undefined
   errorMessage.value = ''
@@ -140,17 +138,8 @@ onMounted(load)
           <AppSelect :model-value="mappingId" label="主来源映射" :options="options" full-width :disabled="checking || importing" @update:model-value="setMapping" />
           <small v-if="selected">源核算组织：{{ selected.sourceOrg || '独立账套，CSV 对应列留空' }}</small>
         </div>
-        <div class="csv-field">
-          <span>凭证文件（CSV UTF-8 或 XLSX，单个文件最大 10 MB）</span>
-          <div class="csv-file-picker">
-            <button type="button" class="button csv-file-button" :disabled="checking || importing" @click="fileInput?.click()">
-              <Folder :size="14" />选择文件
-            </button>
-            <span class="csv-file-name" :title="file?.name" aria-live="polite">{{ file?.name ?? '未选择文件' }}</span>
-          </div>
-          <input ref="fileInput" hidden type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" :disabled="checking || importing" @change="setFile">
-        </div>
-        <p class="csv-state">表头：凭证日期、凭证编号、分录序号、源核算组织、科目编码、借方金额、贷方金额。CSV 日期用 YYYY-MM-DD，XLSX 读取首个工作表。零金额填 0。</p>
+        <ImportFilePicker label="凭证文件" :file="file" :disabled="checking || importing" @select="setFile" />
+        <p class="csv-state">表头：凭证日期、凭证编号、分录序号、源核算组织、科目编码、借方金额、贷方金额。CSV 日期用 YYYY-MM-DD。零金额填 0。</p>
         <button type="submit" class="button strong" :disabled="!file || !mappingId || checking || importing">{{ checking ? '正在校验…' : '开始校验' }}</button>
         <p v-if="errorMessage" class="csv-error" role="alert">{{ errorMessage }}</p>
       </form>
@@ -205,10 +194,6 @@ onMounted(load)
 .csv-form { display: grid; gap: 9px; max-width: 700px; padding-top: 10px; }
 .csv-form .button { justify-self: start; }
 .csv-field { display: grid; gap: 5px; min-width: 0; font-size: 12px; color: var(--text-secondary); }
-.csv-file-picker { display: flex; align-items: center; min-width: 0; min-height: 30px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.csv-file-picker .csv-file-button { flex: none; min-height: 28px; border: 0; border-right: 1px solid var(--line); border-radius: 5px 0 0 5px; background: var(--hover); white-space: nowrap; }
-.csv-file-picker .csv-file-button:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
-.csv-file-name { min-width: 0; padding: 0 9px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .csv-error { color: #a12d32; font-size: 12px; }
 .csv-warning { margin-top: 7px; padding: 7px 8px; background: #fff7ed; border-radius: 5px; color: #88420d; font-size: 12px; }
 .csv-result-header { display: flex; align-items: center; gap: 8px; }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import DeleteRecordButton from '../../components/DeleteRecordButton.vue'
 import AppSelect from '../../components/AppSelect.vue'
 import type { ScopeMemberInput, ScopeVersion, Unit } from '../../../bindings/audit-system/backend/internal/organization/models'
 
@@ -108,6 +109,16 @@ async function save() {
   }
 }
 
+async function deleteScope(id: number) {
+  notice.value = ''
+  const { DeleteConsolidationScope } = await import('../../../bindings/audit-system/backend/app/workbench')
+  await DeleteConsolidationScope(props.projectId, nodeId.value, id)
+  versions.value = versions.value.filter(version => version.id !== id)
+  versionId.value = versions.value[0]?.id ?? 0
+  await load()
+  notice.value = loadError.value ? '合并范围已删除，请重新加载查看。' : '合并范围已删除。'
+}
+
 async function confirm() {
   if (!selected.value || saving.value) return
   const id = selected.value.id
@@ -139,6 +150,11 @@ async function confirm() {
           <button v-if="!draft && !confirming" type="button" class="button strong" :disabled="!nodeId || loading || saving || !!loadError" @click="edit">
             {{ versions.length ? '新建范围草稿' : '建立范围草稿' }}
           </button>
+          <DeleteRecordButton
+            v-if="selected && !draft && !confirming" label="删除范围" :record-id="selected.id"
+            :record-name="(nodeOptions.find(option => option.value === nodeId)?.label ?? '') + ' · V' + selected.number + (selected.confirmedAt ? ' · 已确认' : ' · 草稿')"
+            :remove="deleteScope" :disabled="loading || saving || Boolean(loadError)"
+          />
         </div>
       </header>
       <div v-if="notice" class="scope-state" role="status">{{ notice }}</div>

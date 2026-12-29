@@ -1,11 +1,14 @@
 package dataimport_test
 
 import (
+	"bytes"
 	"encoding/base64"
 	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/xuri/excelize/v2"
 
 	"audit-system/backend/internal/dataimport"
 	"audit-system/backend/internal/organization"
@@ -273,6 +276,23 @@ func TestCSVFingerprintPersistsAndRequiresCurrentPrimaryMapping(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	unusedMapping, err := org.SaveLedgerMapping(ctx, project.ID, 0, organization.LedgerMappingInput{
+		UnitID: branch.ID, LedgerCode: "未用账簿", AccountingBasis: "企业会计准则", BookLayer: "单体账",
+		SourceKind: "标准导出", SourceRef: "未用文件", SourceLedger: "B-UNUSED", SourceOrg: "B", SourceRole: "主来源",
+		EffectiveFrom: "2026-01-01", EffectiveTo: "2026-12-31",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := checks.DeleteUnusedLedgerMapping(ctx, other.ID, unusedMapping); err == nil {
+		t.Fatal("another project removed a mapping")
+	}
+	if err := checks.DeleteUnusedLedgerMapping(ctx, project.ID, unusedMapping); err != nil {
+		t.Fatal(err)
+	}
+	if err := checks.DeleteUnusedLedgerMapping(ctx, project.ID, unusedMapping); err == nil {
+		t.Fatal("removed mapping still exists")
+	}
 	branchFile := base64.StdEncoding.EncodeToString([]byte(strings.TrimSuffix(headers, "\n") + ",摘要\n" +
 		"2026-02-02,V1,1,B,1001,50.32,0,Target 100%\n" +
 		"2026-02-02,V1,2,B,6001,0,50.32,Target 100x\n"))
@@ -282,6 +302,10 @@ func TestCSVFingerprintPersistsAndRequiresCurrentPrimaryMapping(t *testing.T) {
 	}
 	if _, err = checks.ConfirmVoucherFile(ctx, project.ID, branchMapping, "分部凭证.csv", ".csv", branchFile, branchReview.ReviewKey, "来源已核对"); err != nil {
 		t.Fatal(err)
+	}
+
+	if err := checks.DeleteUnusedLedgerMapping(ctx, project.ID, branchMapping); err == nil || !strings.Contains(err.Error(), "已有入库凭证") {
+		t.Fatalf("mapping referenced by a voucher batch was not protected: %v", err)
 	}
 
 	february := dataimport.VoucherFilter{StartDate: "2026-02-01", EndDate: "2026-02-28"}
@@ -319,5 +343,238 @@ func TestCSVFingerprintPersistsAndRequiresCurrentPrimaryMapping(t *testing.T) {
 	if err != nil || isolated.Total != 0 {
 		t.Fatalf("other project unexpectedly has voucher search results: %+v, %v", isolated, err)
 	}
+	p13 := base64.StdEncoding.EncodeToString([]byte(headers +
+		"2026-03-01,S1,1,B,1122,60000,0\n2026-03-01,S1,2,B,6001,0,50000\n2026-03-01,S1,3,B,2221,0,10000\n" +
+		"2026-03-02,S2,1,B,1122,9999.99,0\n2026-03-02,S2,2,B,6001,0,9999.99\n"))
+	p13Review, err := checks.Check(ctx, project.ID, branchMapping, p13)
+	if err != nil || p13Review.PassedRows != 5 {
+		t.Fatalf("unexpected sampling fixture: %+v, %v", p13Review, err)
+	}
+	if _, err := checks.ConfirmVoucherFile(ctx, project.ID, branchMapping, "P13.csv", ".csv", p13, p13Review.ReviewKey, "抽凭测试"); err != nil {
+		t.Fatal(err)
+	}
+	criteria := dataimport.LargeSampleCriteria{UnitID: branch.ID, LedgerCode: "平行账簿", StartDate: "2026-03-01", EndDate: "2026-03-31",
+		Direction: "贷方", Threshold: "10000.00", Reason: "核对大额贷方分录"}
+	samplePage, err := checks.PreviewLargeSamples(ctx, project.ID, criteria, 0)
+	if err != nil || samplePage.Total != 1 || samplePage.HitCount != 2 || len(samplePage.Coverage) != 1 ||
+		samplePage.Coverage[0].Amount != "60000.00" || len(samplePage.Samples[0].Hits) != 2 ||
+		samplePage.Samples[0].Hits[0].FileLine != 3 || samplePage.Samples[0].Hits[1].FileLine != 4 {
+		t.Fatalf("threshold did not deduplicate by voucher and count only selected credit lines: %+v, %v", samplePage, err)
+	}
+	hit := samplePage.Samples[0]
+	full, err := checks.GetVoucherDetail(ctx, project.ID, hit.BatchID, hit.Hits[0].FileLine)
+	if err != nil || len(full.Lines) != 3 || full.DebitTotal != "60000.00" {
+		t.Fatalf("complete voucher linkage failed: %+v, %v", full, err)
+	}
+	run, err := checks.SaveLargeSamples(ctx, project.ID, criteria, samplePage.Snapshot)
+	if err != nil || run <= 0 {
+		t.Fatalf("save sample run: %d, %v", run, err)
+	}
+	again, err := checks.SaveLargeSamples(ctx, project.ID, criteria, samplePage.Snapshot)
+	if err != nil || again != run {
+		t.Fatalf("duplicate save did not reuse the original run: %d, %v", again, err)
+	}
+	saved, err := checks.ListLargeSamples(ctx, project.ID, run, 0)
+	if err != nil || saved.Total != 1 || saved.Samples[0].CoverageAmount != "60000.00" {
+		t.Fatalf("unexpected saved sample: %+v, %v", saved, err)
+	}
+	id := saved.Samples[0].ID
+	if saved.Samples[0].Inspection != nil {
+		t.Fatal("sample without a check should remain pending")
+	}
+	inspection := dataimport.SampleInspection{
+		FileLines: []int{full.Lines[0].FileLine, full.Lines[0].FileLine},
+		Examiner:  "测试人员", Date: "2026-04-01", Steps: "核对合同、发票及记账金额",
+		Conclusion: "未见差异", Evidence: []dataimport.SampleEvidence{{Kind: "合同", Reference: "HT-1", Missing: true}},
+	}
+	missing, err := checks.SaveSampleInspection(ctx, project.ID, run, id, inspection)
+	if err != nil || missing.Status != "待补件" || len(missing.FileLines) != 1 {
+		t.Fatalf("inspection should flag missing evidence and deduplicate lines: %+v, %v", missing, err)
+	}
+	if _, err := checks.SaveSampleInspection(ctx, project.ID, run, id, inspection); err == nil {
+		t.Fatal("stale inspection could replace newer record")
+	}
+	if _, err := checks.SaveSampleInspection(ctx, other.ID, run, id, missing); err == nil {
+		t.Fatal("other project could update inspection")
+	}
+	missing.FileLines = []int{999999}
+	if _, err := checks.SaveSampleInspection(ctx, project.ID, run, id, missing); err == nil {
+		t.Fatal("line outside the sampled voucher was accepted")
+	}
+	missing.FileLines = []int{full.Lines[0].FileLine}
+	missing.Evidence[0].Missing = false
+	completed, err := checks.SaveSampleInspection(ctx, project.ID, run, id, missing)
+	if err != nil || completed.Status != "已查" {
+		t.Fatalf("supplied evidence should clear missing status: %+v, %v", completed, err)
+	}
+	if _, err := checks.SaveLargeSampleNote(ctx, project.ID, run, id, "", "已查看，待补合同"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := checks.SaveLargeSampleNote(ctx, project.ID, run, id, "", "过时窗口"); err == nil {
+		t.Fatal("stale note update was accepted")
+	}
+	if _, err := checks.ListLargeSamples(ctx, other.ID, run, 0); err == nil {
+		t.Fatal("other project could read the sample")
+	}
+	if _, err := checks.SaveLargeSamples(ctx, project.ID, criteria, "expired"); err == nil {
+		t.Fatal("expired candidate snapshot was accepted")
+	}
+	if err := historyDB.Close(); err != nil {
+		t.Fatal(err)
+	}
+	sampleDB, err := storage.OpenSQLite(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sampleDB.Close()
+	checks, err = dataimport.Open(ctx, sampleDB)
+	if err != nil {
+		t.Fatal(err)
+	}
+	reopenedSamples, err := checks.ListLargeSamples(ctx, project.ID, run, 0)
+	if err != nil || reopenedSamples.Total != 1 || reopenedSamples.Samples[0].Note != "已查看，待补合同" {
+		t.Fatalf("sample notes not persisted: %+v, %v", reopenedSamples, err)
+	}
 
+	if inspection := reopenedSamples.Samples[0].Inspection; inspection == nil || inspection.Status != "已查" || inspection.Evidence[0].Reference != "HT-1" {
+		t.Fatalf("inspection or evidence did not survive reopen: %+v", inspection)
+	}
+
+	randomCriteria := dataimport.RandomSampleCriteria{StartDate: "2026-02-01", EndDate: "2026-02-28",
+		Seed: "9223372036854775807", Count: 10, Reason: "测试固定总体"}
+	preview, err := checks.PreviewRandomSamples(ctx, project.ID, randomCriteria, 0)
+	if err != nil || preview.PopulationCount != 52 || preview.Total != 10 {
+		t.Fatalf("unexpected random preview: %+v, %v", preview, err)
+	}
+	same, err := checks.PreviewRandomSamples(ctx, project.ID, randomCriteria, 0)
+	if err != nil || same.Snapshot != preview.Snapshot {
+		t.Fatalf("same seed did not reproduce: %+v, %v", same, err)
+	}
+	keys := make(map[string]bool)
+	for _, row := range preview.Samples {
+		key := fmt.Sprint(row.BatchID, "/", row.VoucherDate, "/", row.VoucherNo)
+		if keys[key] {
+			t.Fatal("duplicate voucher in random sample")
+		}
+		keys[key] = true
+	}
+	tooLarge := randomCriteria
+	tooLarge.Count = 53
+	if _, err := checks.PreviewRandomSamples(ctx, project.ID, tooLarge, 0); err == nil {
+		t.Fatal("oversized sample was accepted")
+	}
+	randomID, err := checks.SaveRandomSamples(ctx, project.ID, randomCriteria, preview.Snapshot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	randomSaved, err := checks.ListLargeSamples(ctx, project.ID, randomID, 0)
+	if err != nil || len(randomSaved.Samples) == 0 {
+		t.Fatalf("read saved random samples: %+v, %v", randomSaved, err)
+	}
+	randomSample := randomSaved.Samples[0]
+	inspection.FileLines = []int{randomSample.Hits[0].FileLine}
+	inspection.Evidence = nil
+	if record, err := checks.SaveSampleInspection(ctx, project.ID, randomID, randomSample.ID, inspection); err != nil || record.Status != "待补件" {
+		t.Fatalf("record inspection for random sample: %+v, %v", record, err)
+	}
+	if verified, err := checks.VerifyRandomSampleRun(ctx, project.ID, randomID); err != nil || !verified {
+		t.Fatalf("could not reproduce saved draw: %v, %v", verified, err)
+	}
+	if _, err := checks.VerifyRandomSampleRun(ctx, other.ID, randomID); err == nil {
+		t.Fatal("another project could reproduce a sampling run")
+	}
+	marchCriteria := dataimport.RandomSampleCriteria{
+		UnitID: branch.ID, LedgerCode: criteria.LedgerCode, StartDate: criteria.StartDate, EndDate: criteria.EndDate,
+		Seed: "15", Count: 2, Reason: "三月随机选样",
+	}
+	march, err := checks.PreviewRandomSamples(ctx, project.ID, marchCriteria, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	marchID, err := checks.SaveRandomSamples(ctx, project.ID, marchCriteria, march.Snapshot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var workbook bytes.Buffer
+	count, err := checks.WriteSampleWorkpapers(ctx, project.ID, []int64{run, marchID, run}, &workbook)
+	if err != nil || count != 2 {
+		t.Fatalf("expected 2 unique samples across 3 occurrences: %d, %v", count, err)
+	}
+	book, err := excelize.OpenReader(&workbook)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer book.Close()
+	listing, err := book.GetRows("抽凭清单")
+	if err != nil || len(listing) != 3 {
+		t.Fatalf("expected 2 listing rows plus header: %+v, %v", listing, err)
+	}
+	inspections, err := book.GetRows("凭证检查表")
+	if err != nil || len(inspections) != len(listing) {
+		t.Fatalf("expected one check row per unique sample: %+v, %v", inspections, err)
+	}
+	summary, err := book.GetRows("公司科目汇总")
+	if err != nil || len(summary) != 4 {
+		t.Fatalf("expected 3 account rows: %+v, %v", summary, err)
+	}
+	for i, row := range listing[1:] {
+		checked := inspections[i+1]
+		if row[0] != checked[0] {
+			t.Fatalf("check row is missing the matching sample number: %v, %v", row, checked)
+		}
+		switch row[6] {
+		case "S1":
+			if len(row) < 12 || !strings.Contains(row[10], "贷方 60000.00") || !strings.Contains(row[11], "三月随机选样") {
+				t.Fatalf("deduplication lost a source or included the debit side: %v", row)
+			}
+			if len(checked) < 18 || checked[9] != "已查" || checked[14] != "未见差异" || !strings.Contains(checked[17], "HT-1") {
+				t.Fatalf("registered inspection and evidence were not transferred: %v", checked)
+			}
+		case "S2":
+			if len(checked) != 10 || checked[9] != "待查" || !strings.Contains(row[3], "1122") {
+				t.Fatalf("unchecked sample needs blank human fields and all random voucher accounts: %v, %v", row, checked)
+			}
+		default:
+			t.Fatalf("unexpected voucher %q", row[6])
+		}
+	}
+	workbook.Reset()
+	if _, err := checks.WriteSampleWorkpapers(ctx, other.ID, []int64{run, marchID}, &workbook); err == nil || workbook.Len() != 0 {
+		t.Fatal("another project could export the selected sample runs")
+	}
+
+	largeRuns, err := checks.ListLargeSampleRuns(ctx, project.ID)
+	if err != nil || len(largeRuns) != 1 || largeRuns[0].ID != run {
+		t.Fatalf("large selection list changed: %+v, %v", largeRuns, err)
+	}
+
+	if err := checks.DeleteSampleRun(ctx, other.ID, run); err == nil {
+		t.Fatal("another project could delete a saved sample run")
+	}
+	if err := checks.DeleteSampleRun(ctx, project.ID, run); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := checks.ListLargeSamples(ctx, project.ID, run, 0); err == nil {
+		t.Fatal("deleted large run is still readable")
+	}
+	var leftovers int
+	if err := sampleDB.QueryRowContext(ctx, "SELECT COUNT(*) FROM audit_sample_inspections WHERE sample_id = ?", id).Scan(&leftovers); err != nil || leftovers != 0 {
+		t.Fatalf("deleted run left an inspection behind: %d, %v", leftovers, err)
+	}
+	if voucher, err := checks.GetVoucherDetail(ctx, project.ID, hit.BatchID, hit.Hits[0].FileLine); err != nil || len(voucher.Lines) != 3 {
+		t.Fatalf("deleting a sample run affected its source voucher: %+v, %v", voucher, err)
+	}
+	if matched, err := checks.VerifyRandomSampleRun(ctx, project.ID, marchID); err != nil || !matched {
+		t.Fatalf("deleting a run affected the other run containing the same voucher: %v, %v", matched, err)
+	}
+	if err := checks.DeleteSampleRun(ctx, project.ID, randomID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := checks.VerifyRandomSampleRun(ctx, project.ID, randomID); err == nil {
+		t.Fatal("deleted random run is still reproducible")
+	}
+	randomRuns, err := checks.ListRandomSampleRuns(ctx, project.ID)
+	if err != nil || len(randomRuns) != 1 || randomRuns[0].ID != marchID {
+		t.Fatalf("random run index changed unexpectedly: %+v, %v", randomRuns, err)
+	}
 }

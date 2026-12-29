@@ -2,6 +2,7 @@ package dataimport
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"math/big"
 	"strings"
@@ -60,31 +61,70 @@ type voucherSummary struct {
 
 func (s *Store) SearchVouchers(ctx context.Context, projectID int64, filter VoucherFilter, offset int) (VoucherSearchResult, error) {
 	result := VoucherSearchResult{Rows: make([]VoucherMatch, 0, voucherSearchPageSize), Summary: make([]VoucherSearchTotal, 0)}
-	if projectID <= 0 || filter.UnitID < 0 || offset < 0 {
-		return result, errors.New("请选择有效项目和分页。")
+	if offset < 0 {
+		return result, errors.New("分页位置无效。")
+	}
+	totals := make(map[voucherSummaryKey]*voucherSummary)
+	var order []*voucherSummary
+	err := visitVoucherMatches(ctx, s.db, projectID, filter, func(row VoucherMatch, unitID int64, debit, credit *big.Int) {
+		key := voucherSummaryKey{id: unitID, ledger: strings.ToLower(row.LedgerCode), basis: strings.ToLower(row.Basis), layer: row.Layer}
+		total := totals[key]
+		if total == nil {
+			total = &voucherSummary{VoucherSearchTotal: VoucherSearchTotal{
+				UnitName: row.UnitName, LedgerCode: row.LedgerCode, Basis: row.Basis, Layer: row.Layer,
+			}}
+			totals[key] = total
+			order = append(order, total)
+		}
+		total.Rows++
+		total.debit.Add(&total.debit, debit)
+		total.credit.Add(&total.credit, credit)
+		if result.Total >= offset && len(result.Rows) < voucherSearchPageSize {
+			result.Rows = append(result.Rows, row)
+		}
+		result.Total++
+	})
+	if err != nil {
+		return VoucherSearchResult{}, err
+	}
+	for _, item := range order {
+		item.DebitTotal = formatMoney(&item.debit)
+		item.CreditTotal = formatMoney(&item.credit)
+		result.Summary = append(result.Summary, item.VoucherSearchTotal)
+	}
+	return result, nil
+}
+
+type voucherQueryer interface {
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}
+
+func visitVoucherMatches(ctx context.Context, db voucherQueryer, projectID int64, filter VoucherFilter, visit func(VoucherMatch, int64, *big.Int, *big.Int)) error {
+	if projectID <= 0 || filter.UnitID < 0 {
+		return errors.New("请选择有效项目和单位。")
 	}
 	filter.StartDate, filter.EndDate = strings.TrimSpace(filter.StartDate), strings.TrimSpace(filter.EndDate)
 	for _, date := range []string{filter.StartDate, filter.EndDate} {
 		if date != "" {
 			parsed, err := time.Parse(time.DateOnly, date)
 			if err != nil || parsed.Format(time.DateOnly) != date {
-				return result, errors.New("凭证日期须为 YYYY-MM-DD。")
+				return errors.New("凭证日期须为 YYYY-MM-DD。")
 			}
 		}
 	}
 	if filter.StartDate != "" && filter.EndDate != "" && filter.StartDate > filter.EndDate {
-		return result, errors.New("开始日期不能晚于结束日期。")
+		return errors.New("开始日期不能晚于结束日期。")
 	}
 	minimum, err := optionalVoucherAmount(filter.AmountFrom)
 	if err != nil {
-		return result, err
+		return err
 	}
 	maximum, err := optionalVoucherAmount(filter.AmountTo)
 	if err != nil {
-		return result, err
+		return err
 	}
 	if minimum != nil && maximum != nil && minimum.Cmp(maximum) > 0 {
-		return result, errors.New("最低金额不能大于最高金额。")
+		return errors.New("最低金额不能大于最高金额。")
 	}
 
 	query := `
@@ -111,25 +151,23 @@ func (s *Store) SearchVouchers(ctx context.Context, projectID int64, filter Vouc
 		}
 	}
 
-	rows, err := s.db.QueryContext(ctx, query+" ORDER BY l.voucher_date DESC, b.id DESC, l.file_line", params...)
+	rows, err := db.QueryContext(ctx, query+" ORDER BY l.voucher_date DESC, b.id DESC, l.file_line", params...)
 	if err != nil {
-		return VoucherSearchResult{}, err
+		return err
 	}
 	defer rows.Close()
 
-	totals := make(map[voucherSummaryKey]*voucherSummary)
-	var order []*voucherSummary
 	for rows.Next() {
 		var row VoucherMatch
 		var unitID int64
 		if err := rows.Scan(&row.BatchID, &unitID, &row.UnitName, &row.LedgerCode, &row.Basis, &row.Layer, &row.FileName,
 			&row.FileLine, &row.VoucherDate, &row.VoucherNo, &row.Ordinal, &row.AccountCode, &row.Summary, &row.Debit, &row.Credit); err != nil {
-			return VoucherSearchResult{}, err
+			return err
 		}
 		debit, debitOK := storedBalanceCents(row.Debit)
 		credit, creditOK := storedBalanceCents(row.Credit)
 		if !debitOK || !creditOK {
-			return VoucherSearchResult{}, errors.New("已保存的凭证金额格式异常。")
+			return errors.New("已保存的凭证金额格式异常。")
 		}
 		if minimum != nil || maximum != nil {
 			var amount, absCredit big.Int
@@ -143,32 +181,9 @@ func (s *Store) SearchVouchers(ctx context.Context, projectID int64, filter Vouc
 			}
 		}
 
-		key := voucherSummaryKey{id: unitID, ledger: strings.ToLower(row.LedgerCode), basis: strings.ToLower(row.Basis), layer: row.Layer}
-		total := totals[key]
-		if total == nil {
-			total = &voucherSummary{VoucherSearchTotal: VoucherSearchTotal{
-				UnitName: row.UnitName, LedgerCode: row.LedgerCode, Basis: row.Basis, Layer: row.Layer,
-			}}
-			totals[key] = total
-			order = append(order, total)
-		}
-		total.Rows++
-		total.debit.Add(&total.debit, debit)
-		total.credit.Add(&total.credit, credit)
-		if result.Total >= offset && len(result.Rows) < voucherSearchPageSize {
-			result.Rows = append(result.Rows, row)
-		}
-		result.Total++
+		visit(row, unitID, debit, credit)
 	}
-	if err := rows.Err(); err != nil {
-		return VoucherSearchResult{}, err
-	}
-	for _, item := range order {
-		item.DebitTotal = formatMoney(&item.debit)
-		item.CreditTotal = formatMoney(&item.credit)
-		result.Summary = append(result.Summary, item.VoucherSearchTotal)
-	}
-	return result, nil
+	return rows.Err()
 }
 
 func optionalVoucherAmount(raw string) (*big.Int, error) {

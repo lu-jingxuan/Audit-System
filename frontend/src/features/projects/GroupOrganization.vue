@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
+import WorkbenchTabs from '../../components/WorkbenchTabs.vue'
 import WorkbenchToolbar from '../../components/WorkbenchToolbar.vue'
+import DeleteRecordButton from '../../components/DeleteRecordButton.vue'
 import AppSelect from '../../components/AppSelect.vue'
 import EquityRelationships from './EquityRelationships.vue'
 import ConsolidationScope from './ConsolidationScope.vue'
@@ -55,6 +57,7 @@ const editorCode = ref<HTMLInputElement>()
 const parentOptions = computed(() => [{ value: 0, label: '无上级' }, ...activeUnits.value.filter(item => item.id !== editingId.value).map(unit => ({ value: unit.id, label: unit.name + ' · ' + unit.code }))])
 const saving = ref(false)
 const saveError = ref('')
+const notice = ref('')
 const isLive = computed(() => props.projectId !== undefined)
 
 const entities = computed<Entity[]>(() => {
@@ -130,6 +133,7 @@ const selected = computed(() => visibleEntities.value.find(entity => entity.code
 const parentName = (entity: Entity) => byCode.value.get(entity.parent ?? '')?.name ?? '—'
 
 function openView(id: View) {
+  notice.value = ''
   editingId.value = null
   view.value = id
   filter.value = 'all'
@@ -159,6 +163,7 @@ async function loadUnits() {
 }
 
 function startEditing(entity?: Entity) {
+  notice.value = ''
   const unit = entity && activeUnits.value.find(item => item.id === entity.id)
   editingId.value = unit?.id ?? 0
   saveError.value = ''
@@ -193,6 +198,17 @@ async function saveUnit() {
   }
 }
 
+async function deleteUnit(id: number) {
+  if (props.projectId === undefined) return
+  notice.value = ''
+  const { DeleteOrganizationUnit } = await import('../../../bindings/audit-system/backend/app/workbench')
+  await DeleteOrganizationUnit(props.projectId, id)
+  const parent = activeUnits.value.find(unit => unit.id === id)?.parentId
+  activeUnits.value = activeUnits.value.filter(unit => unit.id !== id)
+  selectedCode.value = activeUnits.value.find(unit => unit.id === parent)?.code ?? ''
+  notice.value = '组织已删除。'
+}
+
 onMounted(loadUnits)
 </script>
 
@@ -200,11 +216,11 @@ onMounted(loadUnits)
   <div class="org-page">
     <section class="org-workbench" aria-label="集团组织管理">
       <WorkbenchToolbar v-model="period" :read-only-period="isLive">
-        <nav class="org-tabs" aria-label="集团组织功能">
+        <WorkbenchTabs :active="view" aria-label="集团组织功能">
           <button v-for="item in views" :key="item.id" class="org-tab" :aria-pressed="view === item.id" @click="openView(item.id)">
             <component :is="item.icon" :size="15" />{{ item.label }}
           </button>
-        </nav>
+        </WorkbenchTabs>
       </WorkbenchToolbar>
 
       <EquityRelationships v-if="projectId && auditYear && view === 'ownership'" :project-id="projectId" :audit-year="auditYear" :units="activeUnits" />
@@ -231,6 +247,7 @@ onMounted(loadUnits)
             <AppSelect v-if="view === 'scope' || view === 'accounts'" v-model="filter" :label="view === 'scope' ? '筛选合并范围' : '筛选账套状态'" :options="view === 'scope' ? scopeOptions : accountOptions" />
           </div>
 
+          <p v-if="notice" class="org-state" role="status">{{ notice }}</p>
           <div v-if="loading" class="org-state" role="status">正在加载集团组织…</div>
           <div v-else-if="loadError" class="org-state">
             <p role="alert">{{ loadError }}</p><button type="button" class="button" @click="loadUnits">重新加载</button>
@@ -307,7 +324,10 @@ onMounted(loadUnits)
               <div><dt><Database :size="16" />映射账套</dt><dd class="org-number">{{ selected.account ?? (selected.included ? '待映射' : '—') }}</dd></div>
               </template>
             </dl>
-            <button v-if="isLive" type="button" class="button org-edit-button" :disabled="loading || saving" @click="startEditing(selected)">编辑组织</button>
+            <div v-if="isLive && selected.id" class="org-record-actions">
+              <button type="button" class="button" :disabled="loading || saving" @click="startEditing(selected)">编辑组织</button>
+              <DeleteRecordButton label="删除组织" :record-id="selected.id" :record-name="selected.name + ' · ' + selected.code" :remove="deleteUnit" :disabled="loading || saving" />
+            </div>
           </template>
           <p v-else class="org-empty">选择一个组织查看详情。</p>
         </aside>
@@ -325,5 +345,5 @@ onMounted(loadUnits)
 .org-editor-actions { justify-content: flex-end; }
 .org-editor-error { color: #a12d32; font-size: 12px; overflow-wrap: anywhere; }
 .org-state { padding: 12px 18px; font-size: 12px; color: var(--muted); }
-.org-state .button, .org-edit-button { margin-top: 8px; }
+.org-state .button { margin-top: 8px; }
 </style>

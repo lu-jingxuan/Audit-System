@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import DeleteRecordButton from '../../components/DeleteRecordButton.vue'
 import AppSelect from '../../components/AppSelect.vue'
 import VoucherDetailDialog from './VoucherDetailDialog.vue'
 import type { VoucherBatch, VoucherLine } from '../../../bindings/audit-system/backend/internal/dataimport/models'
 
 const props = defineProps<{ projectId: number; initialBatchId?: number; initialLine?: VoucherLine }>()
+const emit = defineEmits<{ deleted: [id: number] }>()
 const batches = ref<VoucherBatch[]>([])
 const batchId = ref(0)
 const lines = ref<VoucherLine[]>([])
 const offset = ref(0)
 const loading = ref(false)
 const errorMessage = ref('')
+const notice = ref('')
 const batchOptions = computed(() => batches.value.map(batch => ({
   value: batch.id, label: '#' + batch.id + ' · ' + batch.unitName + ' · ' + batch.fileName,
 })))
@@ -34,6 +37,7 @@ async function loadBatches() {
 }
 
 async function chooseBatch(id: number) {
+  notice.value = ''
   batchId.value = id
   lines.value = []
   offset.value = 0
@@ -56,6 +60,20 @@ async function loadLines(pageOffset: number) {
   }
 }
 
+async function deleteBatch(id: number) {
+  notice.value = ''
+  const { DeleteVoucherBatch } = await import('../../../bindings/audit-system/backend/app/workbench')
+  await DeleteVoucherBatch(props.projectId, id)
+  batches.value = batches.value.filter(batch => batch.id !== id)
+  batchId.value = batches.value[0]?.id ?? 0
+  lines.value = []
+  offset.value = 0
+  errorMessage.value = ''
+  notice.value = '凭证批次已删除。'
+  emit('deleted', id)
+  if (batchId.value) await loadLines(0)
+}
+
 const detailDialog = ref<InstanceType<typeof VoucherDetailDialog>>()
 function openDetail(line: VoucherLine, event?: MouseEvent) {
   const batch = selected.value
@@ -74,8 +92,17 @@ onMounted(async () => {
   <section class="panel voucher-read" aria-labelledby="voucher-ledger-title">
     <header class="section-heading voucher-heading">
       <div><h2 id="voucher-ledger-title">凭证明细</h2><p>查看已确认导入的分录及文件来源。</p></div>
-      <AppSelect v-if="batches.length" :model-value="batchId" label="凭证批次" :options="batchOptions" :disabled="loading" @update:model-value="chooseBatch" />
+      <div v-if="batches.length" class="voucher-buttons">
+        <AppSelect :model-value="batchId" label="凭证批次" :options="batchOptions" :disabled="loading" @update:model-value="chooseBatch" />
+        <DeleteRecordButton
+          v-if="selected" label="删除批次" :record-id="selected.id"
+          :record-name="'#' + selected.id + ' · ' + selected.unitName + ' · ' + selected.fileName + ' · ' + selected.rows + ' 条分录'"
+          description="删除此导入批次及其全部分录，无法恢复。原始文件仍可重新导入。"
+          :remove="deleteBatch" :disabled="loading"
+        />
+      </div>
     </header>
+    <p v-if="notice" class="voucher-note" role="status">{{ notice }}</p>
     <div v-if="errorMessage" class="voucher-note">
       <p role="alert">{{ errorMessage }}</p>
       <button type="button" class="button" @click="loadBatches">重试</button>
@@ -119,7 +146,7 @@ onMounted(async () => {
 .voucher-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; }
 .voucher-meta dd { margin: 3px 0 0; font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
 .voucher-summary { white-space: normal; min-width: 80px; }
-.voucher-buttons { display: flex; gap: 6px; }
+.voucher-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .voucher-entry { cursor: pointer; }
 .voucher-link { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; }
 .voucher-link:hover { text-decoration: underline; }

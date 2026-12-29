@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { encodeImportFile } from '../../components/importFile'
 import AppSelect from '../../components/AppSelect.vue'
-import { Folder } from '../../icons/keyline'
+import ImportFilePicker from '../../components/ImportFilePicker.vue'
 import type { LedgerMapping } from '../../../bindings/audit-system/backend/internal/organization/models'
 import type { BalanceReview } from '../../../bindings/audit-system/backend/internal/dataimport/models'
 
@@ -9,7 +10,6 @@ const props = defineProps<{ projectId: number }>()
 const emit = defineEmits<{ openBalances: [id: number] }>()
 const mappings = ref<LedgerMapping[]>([])
 const mappingId = ref(0)
-const input = ref<HTMLInputElement>()
 const file = ref<File>()
 const review = ref<BalanceReview>()
 const staged = ref<{ extension: string; encoded: string; name: string }>()
@@ -42,20 +42,9 @@ async function loadMappings() {
     busy.value = false
   }
 }
-function chooseFile(event: Event) {
-  file.value = (event.target as HTMLInputElement).files?.[0]
+function chooseFile(picked: File) {
+  file.value = picked
   reset()
-}
-function encode(source: File) {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onerror = () => reject(reader.error)
-    reader.onload = () => {
-      if (typeof reader.result !== 'string') reject(new Error('文件读取失败。'))
-      else resolve(reader.result.split(',', 2)[1] ?? '')
-    }
-    reader.readAsDataURL(source)
-  })
 }
 async function check() {
   const picked = file.value
@@ -68,7 +57,7 @@ async function check() {
   busy.value = true
   try {
     const extension = /\.[^.]+$/.exec(picked.name)?.[0]?.toLowerCase() ?? ''
-    const encoded = await encode(picked)
+    const encoded = await encodeImportFile(picked)
     const { CheckBalanceFile } = await import('../../../bindings/audit-system/backend/app/workbench')
     review.value = await CheckBalanceFile(props.projectId, mappingId.value, extension, encoded)
     staged.value = { extension, encoded, name: picked.name }
@@ -99,15 +88,11 @@ onMounted(loadMappings)
 <template>
   <section class="panel balance-import">
     <h2>科目余额导入</h2>
-    <p>文件应覆盖所选主来源的映射期间。CSV 使用 UTF-8；XLSX 读取第一张表。最大 10 MB。</p>
+    <p>文件应覆盖所选主来源的映射期间。</p>
     <p v-if="!mappings.length && !busy && !errorMessage">请先登记账套主来源。</p>
     <form v-if="mappings.length" class="balance-form" @submit.prevent="check">
       <div class="balance-field"><span>主来源映射</span><AppSelect v-model="mappingId" label="余额主来源映射" :options="options" full-width :disabled="busy" @update:model-value="reset" /></div>
-      <div class="balance-file">
-        <button class="button" type="button" :disabled="busy" @click="input?.click()"><Folder :size="14" />选择余额文件</button>
-        <span :title="file?.name">{{ file?.name || '未选择文件' }}</span>
-        <input ref="input" type="file" accept=".csv,.xlsx" hidden :disabled="busy" @change="chooseFile">
-      </div>
+      <ImportFilePicker label="科目余额文件" :file="file" :disabled="busy" @select="chooseFile" />
       <p>表头：科目编码、科目名称、期初借方余额、期初贷方余额、本期借方发生额、本期贷方发生额、期末借方余额、期末贷方余额。零金额填 0。</p>
       <button type="submit" class="button strong" :disabled="!file || busy">{{ busy ? '正在处理…' : '校验余额表' }}</button>
     </form>
@@ -126,7 +111,6 @@ onMounted(loadMappings)
 .balance-form { display: grid; gap: 8px; max-width: 700px; margin-top: 10px; }
 .balance-form > .button { justify-self: start; }
 .balance-field { display: grid; gap: 5px; color: var(--text-secondary); font-size: 12px; }
-.balance-file, .balance-actions { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
-.balance-file span { font-size: 12px; overflow-wrap: anywhere; }
+.balance-actions { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .balance-import .balance-error { color: #a12d32; }
 </style>

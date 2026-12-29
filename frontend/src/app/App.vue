@@ -29,7 +29,9 @@ import {
 } from '../icons/keyline'
 import { companies, statuses, statusClass, type Company } from '../features/projects/overview'
 import GroupOrganization from '../features/projects/GroupOrganization.vue'
+import ConfirmationWorkspace from '../features/projects/ConfirmationWorkspace.vue'
 import GroupIntake from '../features/projects/GroupIntake.vue'
+import { ledgerGroupItems, ledgerGroups, ledgerModuleLabel, type LedgerEntryRequest, type LedgerGroupId } from '../features/projects/ledgerNavigation'
 import LedgerWorkspace from '../features/projects/LedgerWorkspace.vue'
 import ProjectPicker from '../features/projects/ProjectPicker.vue'
 import { exampleProject, type Project } from '../features/projects/projectCatalog'
@@ -74,7 +76,7 @@ const groups = [
     { label: '集团取数', icon: Database },
   ] },
   { label: '审计模块', entries: [
-    { label: '查账与抽凭', icon: Search },
+    { label: ledgerModuleLabel, icon: Search },
     { label: '审计程序', icon: ClipboardCheck },
     { label: '函证管理', icon: Files },
     { label: '内部交易与合并', icon: Merge },
@@ -145,17 +147,29 @@ const actions = [
 ]
 
 const current = ref('集团工作台')
-const requestedBatchId = ref(0)
-const requestedBalanceId = ref(0)
-function openVoucherBatch(id: number) {
-  requestedBatchId.value = id
-  requestedBalanceId.value = 0
-  navigate('查账与抽凭')
+const ledgerGroup = ref<LedgerGroupId>('books')
+const activeLedgerGroup = computed(() => ledgerGroups[ledgerGroup.value])
+const ledgerExpanded = ref(false)
+const ledgerEntryRequest = ref<LedgerEntryRequest>()
+
+function openLedgerGroup(group: LedgerGroupId) {
+  ledgerGroup.value = group
+  navigate(ledgerModuleLabel)
 }
+
+function toggleLedgerNav() {
+  if (current.value === ledgerModuleLabel) ledgerExpanded.value = !ledgerExpanded.value
+  else openLedgerGroup(ledgerGroup.value)
+}
+
+function openVoucherBatch(id: number) {
+  ledgerEntryRequest.value = { tab: 'vouchers', batchId: id }
+  openLedgerGroup('books')
+}
+
 function openBalances(id: number) {
-  requestedBalanceId.value = id
-  requestedBatchId.value = 0
-  navigate('查账与抽凭')
+  ledgerEntryRequest.value = { tab: 'balances', batchId: id }
+  openLedgerGroup('books')
 }
 const projectPickerOpen = ref(desktopMode)
 const activeProject = ref<Project>(exampleProject)
@@ -208,7 +222,11 @@ const quickInput = ref<HTMLInputElement>()
 const quickPages = [
   { label: '项目选择', icon: Folder },
   ...groups.flatMap(group => group.entries),
+  ...ledgerGroupItems,
 ]
+const currentCrumbIcon = computed(() =>
+  current.value === '集团工作台' ? Building2 : quickPages.find(item => item.label === current.value)?.icon ?? Building2,
+)
 const quickResults = computed(() => {
   const term = quickQuery.value.trim()
   return quickPages.filter(item => item.label.includes(term))
@@ -222,7 +240,11 @@ function openQuickSearch() {
 
 function openQuickResult(label: string) {
   projectPickerOpen.value = label === '项目选择'
-  if (!projectPickerOpen.value) navigate(label)
+  if (!projectPickerOpen.value) {
+    const destination = ledgerGroupItems.find(group => group.label === label)
+    if (destination) openLedgerGroup(destination.id)
+    else navigate(label)
+  }
   dialog.value = ''
 }
 
@@ -258,18 +280,21 @@ const action = computed(() => actions.find(item => item.label === dialog.value))
 const currentModule = computed(() => workbenchModules.find(module => module.label === current.value))
 
 watch([query, filter], () => { page.value = 1 })
-watch([current, projectPickerOpen], () => mainScroll.value?.scrollTo({ top: 0 }), { flush: 'post' })
+watch([current, projectPickerOpen, ledgerGroup], () => mainScroll.value?.scrollTo({ top: 0 }), { flush: 'post' })
 
 function navigate(label: string) {
   current.value = label
+  ledgerExpanded.value = label === ledgerModuleLabel
+  if (!ledgerExpanded.value) ledgerEntryRequest.value = undefined
 }
 
 function openWorkbench() {
-  current.value = '集团工作台'
+  navigate('集团工作台')
   projectPickerOpen.value = false
 }
 
 function openProject(project: Project) {
+  if (project.id !== activeProject.value.id) ledgerGroup.value = 'books'
   activeProject.value = project
   openWorkbench()
 }
@@ -360,9 +385,32 @@ function exportProgress() {
         <template v-else>
           <section v-for="group in groups" :key="group.label" :aria-label="group.label">
             <p class="nav-group-label"><span>{{ group.label }}</span><ChevronDown :size="12" aria-hidden="true" /></p>
-            <button v-for="entry in group.entries" :key="entry.label" class="nav-item" :class="{ selected: current === entry.label }" :aria-current="current === entry.label ? 'page' : undefined" @click="navigate(entry.label)">
-              <component :is="entry.icon" :size="16" aria-hidden="true" /><span>{{ entry.label }}</span>
-            </button>
+            <template v-for="entry in group.entries" :key="entry.label">
+              <template v-if="entry.label === ledgerModuleLabel">
+                <button
+                  type="button" class="nav-item ledger-nav-parent"
+                  :class="{ selected: current === ledgerModuleLabel && !ledgerExpanded }"
+                  :aria-expanded="ledgerExpanded" aria-controls="ledger-subnav" @click="toggleLedgerNav"
+                >
+                  <component :is="entry.icon" :size="16" aria-hidden="true" /><span>{{ entry.label }}</span>
+                  <ChevronDown v-if="ledgerExpanded" :size="13" class="ledger-nav-chevron" aria-hidden="true" />
+                  <ChevronRight v-else :size="13" class="ledger-nav-chevron" aria-hidden="true" />
+                </button>
+                <div v-show="ledgerExpanded" id="ledger-subnav" class="ledger-subnav" role="group" aria-label="查账与抽凭分组">
+                  <button
+                    v-for="item in ledgerGroupItems" :key="item.id" type="button" class="nav-item"
+                    :class="{ selected: current === ledgerModuleLabel && ledgerGroup === item.id }"
+                    :aria-current="current === ledgerModuleLabel && ledgerGroup === item.id ? 'page' : undefined"
+                    @click="openLedgerGroup(item.id)"
+                  >
+                    <component :is="item.icon" :size="14" aria-hidden="true" /><span>{{ item.label }}</span>
+                  </button>
+                </div>
+              </template>
+              <button v-else type="button" class="nav-item" :class="{ selected: current === entry.label }" :aria-current="current === entry.label ? 'page' : undefined" @click="navigate(entry.label)">
+                <component :is="entry.icon" :size="16" aria-hidden="true" /><span>{{ entry.label }}</span>
+              </button>
+            </template>
           </section>
         </template>
       </nav>
@@ -388,8 +436,18 @@ function exportProgress() {
               <span>{{ current === '集团工作台' ? '集团工作台' : '审计工作台' }}</span>
             </span>
             <ChevronRight :size="13" class="crumb-sep" aria-hidden="true" />
-            <span class="crumb-current">
-              <Building2 :size="14" aria-hidden="true" />
+            <template v-if="current === ledgerModuleLabel">
+              <span class="crumb-root">
+                <Search :size="14" aria-hidden="true" /><span>{{ ledgerModuleLabel }}</span>
+              </span>
+              <ChevronRight :size="13" class="crumb-sep" aria-hidden="true" />
+              <span class="crumb-current">
+                <component :is="activeLedgerGroup.icon" :size="14" aria-hidden="true" />
+                <h1 class="page-title">{{ activeLedgerGroup.label }}</h1>
+              </span>
+            </template>
+            <span v-else class="crumb-current">
+              <component :is="currentCrumbIcon" :size="14" aria-hidden="true" />
               <h1 class="page-title">{{ current === '集团工作台' ? activeProject.name + '年报审计驾驶舱' : current }}</h1>
             </span>
           </template>
@@ -427,8 +485,14 @@ function exportProgress() {
         <div v-else-if="!isExampleProject && current === '集团取数'" class="content">
           <GroupIntake :key="activeProject.id" :project-id="activeProject.id" @open-batch="openVoucherBatch" @open-balances="openBalances" />
         </div>
-        <div v-else-if="!isExampleProject && current === '查账与抽凭'" class="content">
-          <LedgerWorkspace :key="activeProject.id" :project-id="activeProject.id" :initial-batch-id="requestedBatchId" :initial-balance-id="requestedBalanceId" />
+        <div v-else-if="current === ledgerModuleLabel" class="content">
+          <LedgerWorkspace
+            :key="activeProject.id" :project-id="isExampleProject ? undefined : activeProject.id"
+            :entry-request="ledgerEntryRequest" v-model:group="ledgerGroup" v-model:period="period"
+          />
+        </div>
+        <div v-else-if="!isExampleProject && current === '函证管理'" class="content">
+          <ConfirmationWorkspace :key="activeProject.id" :project-id="activeProject.id" :default-date="activeProject.auditYear + '-12-31'" />
         </div>
         <div v-else-if="!isExampleProject" class="content">
           <section class="panel project-empty-state">
